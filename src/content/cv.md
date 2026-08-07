@@ -100,14 +100,14 @@ sections:
     blocks:
       - type: "list"
         items:
-          - "May 2025 — Contributed talk (presenter): \"Research on Research on Research: Analyzing Historical Trends in Statistical and Computational Research,\" Undergraduate Research Week, UCLA, Los Angeles, CA. Slides: <a href=\"https://doi.org/10.5281/zenodo.21844082\">doi:10.5281/zenodo.21844082</a>. Paper: <a href=\"https://doi.org/10.5281/zenodo.21844279\">doi:10.5281/zenodo.21844279</a>."
+          - "May 2025 — Contributed talk (presenter): \"Research on Research on Research: Analyzing Historical Trends in Statistical and Computational Research,\" Undergraduate Research Week, UCLA, Los Angeles, CA. <a class=\"doi-chip\" href=\"https://doi.org/10.5281/zenodo.21844082\"><span class=\"doi-chip-label\">Slides</span>10.5281/zenodo.21844082</a> <a class=\"doi-chip\" href=\"https://doi.org/10.5281/zenodo.21844279\"><span class=\"doi-chip-label\">Paper</span>10.5281/zenodo.21844279</a>"
           - "Dec 2024 — Contributed talk (presenter): \"A Bayesian Approach to Play Prediction,\" Bruin Sports Analytics Showcase, UCLA, Los Angeles, CA."
           - "Aug 2024 — Internal seminar talk (presenter): \"Autoencoders for Predictive Maintenance,\" Halliburton technical seminar, Houston, TX."
   - heading: "Software"
     blocks:
       - type: "list"
         items:
-          - "<strong>figure-gate</strong> (2026 - present · Python, sole author) — CI-gated, pip-packaged pipeline generating statistical diagrams — distributions, posterior updates, uncertainty intervals — under colorblind-accessible palettes (Okabe-Ito, Viridis); the authoring toolchain for the UCLA Bayesian module, packaged and licensed for reuse. Archived: <a href=\"https://doi.org/10.5281/zenodo.21784217\">doi:10.5281/zenodo.21784217</a>."
+          - "<strong>figure-gate</strong> (2026 - present · Python, sole author) — CI-gated, pip-packaged pipeline generating statistical diagrams — distributions, posterior updates, uncertainty intervals — under colorblind-accessible palettes (Okabe-Ito, Viridis); the authoring toolchain for the UCLA Bayesian module, packaged and licensed for reuse. <a class=\"doi-chip\" href=\"https://doi.org/10.5281/zenodo.21784217\"><span class=\"doi-chip-label\">Archived</span>10.5281/zenodo.21784217</a>"
           - "<strong>naren-p.com interactive teaching site</strong> (2026 - present · Astro, TypeScript, Rust) — D3 distribution explorers with live editable Python via a Pyodide web worker; a Rust corpus tool behind an in-browser grader scoring free-text explanations against on-device WASM embeddings; three-stage CI gate on every push (type checks, lint, Vitest, Playwright, axe-core, supply-chain audits)."
   - heading: "Technical Skills"
     blocks:

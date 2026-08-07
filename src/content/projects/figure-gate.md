@@ -4,7 +4,7 @@ description: "Mechanical gates for publication figures — colorblind-safe color
 date: "2026-01-01"
 external_url: "https://github.com/narenp12/figure-gate"
 links:
-  - label: "Archived release (DOI)"
+  - label: "Archived"
     href: "https://doi.org/10.5281/zenodo.21784217"
   - label: PyPI
     href: "https://pypi.org/project/figure-gate/"

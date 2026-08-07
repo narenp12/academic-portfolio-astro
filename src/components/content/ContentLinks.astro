@@ -8,24 +8,32 @@ interface Props {
 }
 
 const { links, className = "" } = Astro.props;
+
+// A doi.org link renders as a chip showing the bare identifier, so the
+// persistent ID is readable on the card instead of hidden behind a label.
+const DOI_PREFIX = "https://doi.org/";
 ---
 
 {
     links.length > 0 && (
         <div class={`item-links ${className}`}>
-            {links.map((link) => (
-                <a
-                    href={link.external !== false ? link.href : withBase(link.href)}
-                    target={link.external !== false ? "_blank" : undefined}
-                    rel={
-                        link.external !== false
-                            ? "noopener noreferrer"
-                            : undefined
-                    }
-                >
-                    {link.label} &rarr;
-                </a>
-            ))}
+            {links.map((link) => {
+                const isExternal = link.external !== false;
+                const href = isExternal ? link.href : withBase(link.href);
+                const target = isExternal ? "_blank" : undefined;
+                const rel = isExternal ? "noopener noreferrer" : undefined;
+
+                return link.href.startsWith(DOI_PREFIX) ? (
+                    <a class="doi-chip" href={href} target={target} rel={rel}>
+                        <span class="doi-chip-label">{link.label}</span>
+                        {link.href.slice(DOI_PREFIX.length)}
+                    </a>
+                ) : (
+                    <a href={href} target={target} rel={rel}>
+                        {link.label} &rarr;
+                    </a>
+                );
+            })}
         </div>
     )
 }

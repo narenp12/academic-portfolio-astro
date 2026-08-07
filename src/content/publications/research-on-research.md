@@ -5,9 +5,9 @@ date: "2025-03-01"
 author: "Naren Prakash"
 external_url: "https://doi.org/10.5281/zenodo.21844279"
 links:
-  - label: "Paper (DOI)"
+  - label: "Paper"
     href: "https://doi.org/10.5281/zenodo.21844279"
-  - label: "URW 2025 slides (DOI)"
+  - label: "Slides"
     href: "https://doi.org/10.5281/zenodo.21844082"
   - label: Analysis code
     href: "https://github.com/narenp12/stats140finalproj"
@@ -27,13 +27,10 @@ near future. The papers analyzed come from a corpus of pre-print records on arXi
 Undergraduate course paper, UCLA Department of Statistics and Data Science. Presented at UCLA
 Undergraduate Research Week 2025. Not peer reviewed.
 
-Both the paper and the Undergraduate Research Week slides are deposited on Zenodo under
-CC BY 4.0:
-
-- Paper — [10.5281/zenodo.21844279](https://doi.org/10.5281/zenodo.21844279)
-  (all versions: [10.5281/zenodo.21844278](https://doi.org/10.5281/zenodo.21844278))
-- URW 2025 slides — [10.5281/zenodo.21844082](https://doi.org/10.5281/zenodo.21844082)
-  (all versions: [10.5281/zenodo.21844081](https://doi.org/10.5281/zenodo.21844081))
+Both deposits are on Zenodo under CC BY 4.0. The two DOIs above resolve to these specific
+versions; to cite whichever version is current instead, use the concept DOIs:
+[10.5281/zenodo.21844278](https://doi.org/10.5281/zenodo.21844278) for the paper,
+[10.5281/zenodo.21844081](https://doi.org/10.5281/zenodo.21844081) for the slides.
 
 Analysis code is in
 [`narenp12/stats140finalproj`](https://github.com/narenp12/stats140finalproj). The corpus is the

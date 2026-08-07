@@ -327,6 +327,55 @@ a:hover,
 }
 
 
+/* DOI chip — persistent identifiers, drawn from local CSS so no third-party
+   badge image is fetched. Applied by class where the markup is ours, and by
+   attribute selector for doi.org links written as plain markdown in prose. */
+a.doi-chip,
+.prose a[href^="https://doi.org/"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.1rem 0.45rem;
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+/* The leading segment: a purpose label ("Paper", "Slides") where one is
+   supplied, and the literal "DOI" in prose, where the link text is already
+   the bare identifier. */
+a.doi-chip .doi-chip-label,
+.prose a[href^="https://doi.org/"]::before {
+    padding-right: 0.4rem;
+    border-right: 1px solid var(--border);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.prose a[href^="https://doi.org/"]::before {
+    content: "DOI";
+}
+
+a.doi-chip:hover,
+.prose a[href^="https://doi.org/"]:hover {
+    border-color: var(--accent);
+    color: var(--foreground);
+    text-decoration: none;
+}
+
+
 /* Tags/Badges */
 .tag {
     display: inline-flex;

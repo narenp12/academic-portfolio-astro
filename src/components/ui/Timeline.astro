@@ -3,7 +3,9 @@ export interface TimelineItemData {
     title: string;
     period: string;
     subtitle: string;
+    location?: string;
     description?: string;
+    bullets?: string[];
     thesis?: string;
 }
 
@@ -33,11 +35,17 @@ const { items } = Astro.props;
                     </div>
                     <div class="body font-semibold opacity-90">
                         {item.subtitle}
+                        {item.location && <span class="font-normal opacity-70"> · {item.location}</span>}
                     </div>
                     {item.description && (
                         <div class="body mt-2">
                             {item.description}
                         </div>
+                    )}
+                    {item.bullets && item.bullets.length > 0 && (
+                        <ul class="body list-disc pl-5 mt-2 space-y-1">
+                            {item.bullets.map((b) => <li>{b}</li>)}
+                        </ul>
                     )}
                     {item.thesis && (
                         <div class="body italic mt-2 opacity-80">

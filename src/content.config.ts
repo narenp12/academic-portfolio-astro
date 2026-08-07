@@ -74,23 +74,28 @@ const projects = defineCollection({
     }),
 });
 
+const cvTimelineItem = z.object({
+    role: z.string(),
+    subtitle: z.string(),
+    location: z.string().optional(),
+    period: z.string(),
+    description: z.string().optional(),
+    bullets: z.array(z.string()).optional(),
+});
+
 const cv = defineCollection({
     loader: glob({ pattern: "cv.md", base: "./src/content" }),
     schema: z.object({
         name: z.string(),
         title: z.string(),
-        experience: z.array(z.object({
-            role: z.string(),
-            institution: z.string(),
-            period: z.string(),
-            description: z.string(),
-        })).optional(),
-        education: z.array(z.object({
-            degree: z.string(),
-            institution: z.string(),
-            period: z.string(),
-            thesis: z.string().optional(),
-            description: z.string().optional(),
+        contact: z.array(z.string()).optional(),
+        sections: z.array(z.object({
+            heading: z.string(),
+            blocks: z.array(z.discriminatedUnion("type", [
+                z.object({ type: z.literal("timeline"), items: z.array(cvTimelineItem) }),
+                z.object({ type: z.literal("list"), items: z.array(z.string()) }),
+                z.object({ type: z.literal("prose"), text: z.string() }),
+            ])),
         })).optional(),
     }),
 });

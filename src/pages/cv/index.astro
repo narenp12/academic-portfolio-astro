@@ -16,47 +16,53 @@ if (!cvEntry) {
 }
 
 const { Content } = await render(cvEntry);
-const { name, title, experience = [], education = [] } = cvEntry.data;
+const { name, title, contact = [], sections = [] } = cvEntry.data;
 ---
 
-<BaseLayout title={PAGES.cv.title}>
+<BaseLayout title={`${name} — Curriculum Vitae`}>
     <header class="page-header">
-        <h1 class="page-title">{PAGES.cv.title}</h1>
-        <p class="page-subtitle">{PAGES.cv.subtitle}</p>
+        <h1 class="page-title">{name}</h1>
+        {title && <p class="page-subtitle">{title}</p>}
+        {
+            contact.length > 0 && (
+                <div class="body mt-3 flex flex-wrap gap-x-4 gap-y-1 opacity-80">
+                    {contact.map(c => <span set:html={c} />)}
+                </div>
+            )
+        }
     </header>
 
     <div class="container-narrow">
         {
-            experience.length > 0 && (
+            sections.map(section => (
                 <section class="section">
                     <h2 class="section-title border-b border-border pb-2">
-                        Professional Experience
+                        {section.heading}
                     </h2>
-                    <Timeline items={experience.map(exp => ({
-                        title: exp.role,
-                        subtitle: exp.institution,
-                        period: exp.period,
-                        description: exp.description
-                    }))} />
+                    {
+                        section.blocks.map(block => {
+                            if (block.type === "timeline") {
+                                return <Timeline items={block.items.map(item => ({
+                                    title: item.role,
+                                    subtitle: item.subtitle,
+                                    period: item.period,
+                                    location: item.location,
+                                    description: item.description,
+                                    bullets: item.bullets,
+                                }))} />;
+                            }
+                            if (block.type === "list") {
+                                return (
+                                    <ul class="list-disc pl-5 space-y-2 mt-4">
+                                        {block.items.map(i => <li><span set:html={i} /></li>)}
+                                    </ul>
+                                );
+                            }
+                            return <div class="body mt-4" set:html={block.text} />;
+                        })
+                    }
                 </section>
-            )
-        }
-
-        {
-            education.length > 0 && (
-                <section class="section">
-                    <h2 class="section-title border-b border-border pb-2">
-                        Education
-                    </h2>
-                    <Timeline items={education.map(edu => ({
-                        title: edu.degree,
-                        subtitle: edu.institution,
-                        period: edu.period,
-                        description: edu.description,
-                        thesis: edu.thesis
-                    }))} />
-                </section>
-            )
+            ))
         }
 
         <div class="prose max-w-none">
@@ -64,4 +70,3 @@ const { name, title, experience = [], education = [] } = cvEntry.data;
         </div>
     </div>
 </BaseLayout>
-

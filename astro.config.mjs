@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import { rehypeBasePrefix } from './src/rehype/rehype-base-prefix.mjs';
 import sitemap from '@astrojs/sitemap';
 
 import tailwindcss from '@tailwindcss/vite';
@@ -10,7 +11,10 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   markdown: {
     remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex],
+    rehypePlugins: [
+      rehypeKatex,
+      [rehypeBasePrefix, { base: '/academic-portfolio-astro' }],
+    ],
   },
   build: {
     inlineStylesheets: 'always'

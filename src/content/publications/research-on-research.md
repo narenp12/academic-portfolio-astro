@@ -3,14 +3,16 @@ title: "Research on Research on Research: Analyzing historical trends in statist
 description: "Undergraduate course paper, UCLA Department of Statistics and Data Science. Presented at UCLA Undergraduate Research Week 2025."
 date: "2025-03-01"
 author: "Naren Prakash"
-external_url: "https://github.com/narenp12/stats140finalproj"
+external_url: "https://doi.org/10.5281/zenodo.21844279"
 links:
+  - label: "Paper (DOI)"
+    href: "https://doi.org/10.5281/zenodo.21844279"
+  - label: "URW 2025 slides (DOI)"
+    href: "https://doi.org/10.5281/zenodo.21844082"
+  - label: Analysis code
+    href: "https://github.com/narenp12/stats140finalproj"
   - label: Dataset code
     href: "https://github.com/narenp12/RRR-datacreation"
-  - label: Paper
-    href: "https://github.com/narenp12/my_work/blob/main/Undergraduate/140XP_RoRoR/140XP_RoRoR.pdf"
-  - label: URW 2025 slides
-    href: "https://github.com/narenp12/my_work/blob/main/Independent/URW_2025/URW_2025_Slides.pdf"
 tags:
   - Coursework
   - arXiv
@@ -24,6 +26,14 @@ near future. The papers analyzed come from a corpus of pre-print records on arXi
 
 Undergraduate course paper, UCLA Department of Statistics and Data Science. Presented at UCLA
 Undergraduate Research Week 2025. Not peer reviewed.
+
+Both the paper and the Undergraduate Research Week slides are deposited on Zenodo under
+CC BY 4.0:
+
+- Paper — [10.5281/zenodo.21844279](https://doi.org/10.5281/zenodo.21844279)
+  (all versions: [10.5281/zenodo.21844278](https://doi.org/10.5281/zenodo.21844278))
+- URW 2025 slides — [10.5281/zenodo.21844082](https://doi.org/10.5281/zenodo.21844082)
+  (all versions: [10.5281/zenodo.21844081](https://doi.org/10.5281/zenodo.21844081))
 
 Analysis code is in
 [`narenp12/stats140finalproj`](https://github.com/narenp12/stats140finalproj). The corpus is the

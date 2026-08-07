@@ -3,6 +3,13 @@ title: "figure-gate"
 description: "Mechanical gates for publication figures — colorblind-safe color, composition, and type legibility at print size, checked on the built figure."
 date: "2026-01-01"
 external_url: "https://github.com/narenp12/figure-gate"
+links:
+  - label: "Archived release (DOI)"
+    href: "https://doi.org/10.5281/zenodo.21784217"
+  - label: PyPI
+    href: "https://pypi.org/project/figure-gate/"
+  - label: Docs
+    href: "https://narenp12.github.io/figure-gate/getting-started/"
 tags:
   - Software
   - Python
@@ -116,6 +123,9 @@ same checks when Claude Code builds a figure.
   [SECURITY](https://github.com/narenp12/figure-gate/blob/main/SECURITY.md)
 - [PyPI](https://pypi.org/project/figure-gate/) ·
   [conda-forge](https://anaconda.org/conda-forge/figure-gate)
+- Archived on Zenodo — cite
+  [10.5281/zenodo.21784217](https://doi.org/10.5281/zenodo.21784217) for any version, or
+  [10.5281/zenodo.21784218](https://doi.org/10.5281/zenodo.21784218) to pin v0.7.0
 
 **v0.7.0** · MIT · Python ≥ 3.11
 

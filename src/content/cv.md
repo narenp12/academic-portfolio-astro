@@ -38,7 +38,7 @@ sections:
             location: "Los Angeles, CA"
             period: "Jan 2025 - Jun 2025"
             bullets:
-              - "Designed a study of methodological change across 136,238 arXiv records; fixed the estimation approach and analysis plan before running anything; measured how dropping incomplete records shifted corpus composition."
+              - "Designed a study of methodological change across 136,238 arXiv records; fixed the estimation approach and analysis plan before running anything; deduplicated records and measured how dropping incomplete records shifted corpus composition."
               - "Built a hybrid topic-classification pipeline over LDA, BERTopic, and transformer embeddings; required agreement across all three methods before treating an assignment as an estimation input."
               - "Trained and validated a LightGBM model forecasting research-output trends by topic; evaluated stability across topic groups of very different sizes."
           - role: "Researcher and Analyst"
@@ -58,9 +58,9 @@ sections:
             period: "Jun 2026 - present"
             bullets:
               - "Own end-to-end design of a Bayesian statistics module for an upper-division UCLA course; translate current research literature into lecture material, worked estimation examples, and graded assignments packaged for instructor reuse."
-              - "Write original expositions of each method's estimation approach and its assumptions, with original diagrams of estimator and posterior behavior."
-              - "Devised per-student parameterized assignments — variant parameters hashed from each student identifier — resistant to answer-sharing and language-model submissions."
-              - "Built the authoring tooling solo (see Current) and produced a test-backed Jupyter notebook assignment deployed in Canvas."
+              - "Write original expositions of each method's estimation approach and its assumptions, with original diagrams of estimator and posterior behavior, sufficient for an instructor to teach the method from the write-up alone."
+              - "Devised per-student parameterized assignments — variant parameters hashed from each student identifier, answers checked against known analytic results — resistant to answer-sharing and language-model submissions."
+              - "Built the authoring toolchain solo (see Software) and produced a test-backed Jupyter notebook assignment deployed in Canvas."
           - role: "Module Director"
             subtitle: "CityLab at UCLA"
             location: "Los Angeles, CA"
@@ -76,10 +76,10 @@ sections:
             location: "Houston, TX"
             period: "May 2025 - Apr 2026"
             bullets:
-              - "Established recurring measurement of enterprise cloud consumption; selected telemetry measuring cost and utilization, fixed how each estimate would be computed before building."
-              - "Trained time series forecasting and anomaly-detection models on consumption data to project demand and flag out-of-expected observations, surfacing idle and over-provisioned spend."
-              - "Built ELT pipelines in Azure Synapse Analytics and Azure Data Factory, replacing a monthly email report and cutting reporting lag from roughly 30 days to near real time."
-              - "Produced published estimates in SQL, Python, and Power BI, adopted across finance, IT, and leadership; documented data lineage and model assumptions for non-technical reviewers."
+              - "Established recurring measurement of enterprise cloud consumption; selected the telemetry that actually measured cost and utilization, chose which statistics to publish, and fixed how each estimate would be computed before building."
+              - "Trained time series forecasting and anomaly-detection models on consumption data to project future values and flag observations inconsistent with expected distributions, surfacing idle and over-provisioned spend."
+              - "Built ELT pipelines in Azure Synapse Analytics and Azure Data Factory consolidating multiple subscriptions, replacing a monthly email report and cutting reporting lag from roughly 30 days to near real time."
+              - "Produced the published estimates in SQL, Python, and Power BI and the dashboards reporting them, adopted across finance, IT, and leadership; documented data lineage, model assumptions, and limitations for non-technical reviewers."
           - role: "Data Science and Machine Learning R&D Intern"
             subtitle: "Halliburton"
             location: "Houston, TX"
@@ -87,7 +87,7 @@ sections:
             bullets:
               - "Researched time series modeling for predictive maintenance over six to nine months of second-resolution truck-sensor telemetry, targeting failures that put field operators at risk of injury."
               - "Built and trained a transformer model for sequential anomaly detection from scratch, reaching 92% precision at 95% accuracy on held-out data under a validation split keeping training and evaluation periods non-overlapping in time."
-              - "Benchmarked competing estimators for the same forecasting problem by reproducing published approaches against standard baselines on common held-out data."
+              - "Benchmarked competing estimators for the same forecasting problem by reproducing published approaches against established baselines on common held-out data; documented which performed best under which conditions."
               - "Wrote a Dask multiprocessing pipeline generating and streaming synthetic training data matched to the observed telemetry distribution, clearing a throughput bottleneck on CUDA-accelerated training."
           - role: "Data Analyst Intern"
             subtitle: "Neoage Services"
@@ -100,20 +100,20 @@ sections:
     blocks:
       - type: "list"
         items:
-          - "May 2025 — Contributed talk (presenter): \"Research on Research on Research: Analyzing Research Trends in Statistical and Computational Research,\" Undergraduate Research Week, UCLA, Los Angeles, CA."
-          - "Dec 2024 — Contributed talk (presenter): \"A Tree-Based Approach to Bayesian Play Prediction,\" Bruin Sports Analytics Showcase, UCLA, Los Angeles, CA."
-          - "Aug 2024 — Internal seminar talk (presenter): \"Neural Autoencoders for Predictive Maintenance,\" Halliburton technical seminar, Houston, TX."
+          - "May 2025 — Contributed talk (presenter): \"Research on Research on Research: Analyzing Historical Trends in Statistical and Computational Research,\" Undergraduate Research Week, UCLA, Los Angeles, CA. Slides: <a href=\"https://doi.org/10.5281/zenodo.21844082\">doi:10.5281/zenodo.21844082</a>. Paper: <a href=\"https://doi.org/10.5281/zenodo.21844279\">doi:10.5281/zenodo.21844279</a>."
+          - "Dec 2024 — Contributed talk (presenter): \"A Bayesian Approach to Play Prediction,\" Bruin Sports Analytics Showcase, UCLA, Los Angeles, CA."
+          - "Aug 2024 — Internal seminar talk (presenter): \"Autoencoders for Predictive Maintenance,\" Halliburton technical seminar, Houston, TX."
   - heading: "Software"
     blocks:
       - type: "list"
         items:
-          - "<strong>figure-gate</strong> (2026 - present · Python, sole author) — CI-gated, pip-packaged pipeline generating statistical diagrams — distributions, posterior updates, uncertainty intervals — under colorblind-accessible palettes (Okabe-Ito, Viridis); the authoring toolchain for the UCLA Bayesian module, packaged and licensed for reuse."
+          - "<strong>figure-gate</strong> (2026 - present · Python, sole author) — CI-gated, pip-packaged pipeline generating statistical diagrams — distributions, posterior updates, uncertainty intervals — under colorblind-accessible palettes (Okabe-Ito, Viridis); the authoring toolchain for the UCLA Bayesian module, packaged and licensed for reuse. Archived: <a href=\"https://doi.org/10.5281/zenodo.21784217\">doi:10.5281/zenodo.21784217</a>."
           - "<strong>naren-p.com interactive teaching site</strong> (2026 - present · Astro, TypeScript, Rust) — D3 distribution explorers with live editable Python via a Pyodide web worker; a Rust corpus tool behind an in-browser grader scoring free-text explanations against on-device WASM embeddings; three-stage CI gate on every push (type checks, lint, Vitest, Playwright, axe-core, supply-chain audits)."
   - heading: "Technical Skills"
     blocks:
       - type: "list"
         items:
-          - "<strong>Statistics</strong> — Estimation and estimator evaluation; regression and generalized linear models; Bayesian and sequential inference; time series analysis and forecasting; anomaly and outlier detection; gradient-boosted trees; Monte Carlo, resampling, and missing-data methods."
+          - "<strong>Statistics</strong> — Estimation and estimator evaluation; regression and generalized linear models; Bayesian and sequential inference; time series analysis and forecasting; anomaly and outlier detection; gradient-boosted trees; experimental and study design; Monte Carlo and resampling methods; geostatistics (variograms, kriging); missing-data methods."
           - "<strong>Languages</strong> — Python (NumPy, SciPy, Pandas, Polars, scikit-learn, PyTorch, Transformers, Dask), R (base, Tidyverse), SQL, Rust (PyO3), TypeScript."
           - "<strong>Data systems</strong> — Microsoft Azure (Synapse Analytics, Data Factory), ETL/ELT pipeline design, batch and streaming processing, Apache Spark, DuckDB."
           - "<strong>Graphics</strong> — matplotlib, D3, Plotly/Dash, Power BI; colorblind-safe and accessible statistical graphics."

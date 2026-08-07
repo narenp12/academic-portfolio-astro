@@ -3,10 +3,9 @@
 
 function baseUrl(url, base) {
   if (!url || !url.startsWith("/") || url.startsWith("//")) return url;
-  if (/^[a-z]+:/i.test(url)) return url; // absolute scheme (http:, https:, data:)
   const cleanBase = (base || "").replace(/\/+$/, "");
   if (!cleanBase || cleanBase === "") return url; // root deploy / base missing
-  if (url.startsWith(cleanBase + "/")) return url; // already prefixed
+  if (url === cleanBase || url.startsWith(cleanBase + "/")) return url; // already prefixed
   return url === "/" ? cleanBase + "/" : cleanBase + url;
 }
 

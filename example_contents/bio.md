@@ -1,6 +1,6 @@
 ---
 name: "Your Name"
-avatar: "your-photo.jpg"
+avatar: "me.jpg"
 shortBio: "Brief description of yourself, your research interests, and academic focus."
 institution: "Your University or Institution"
 ---

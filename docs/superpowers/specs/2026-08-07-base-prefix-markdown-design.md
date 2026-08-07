@@ -42,7 +42,7 @@ per-file markup.
 A small `unified`/rehype plugin, registered alongside the existing
 `remark-math` / `rehype-katex` plugins in `astro.config.mjs`.
 
-### New file: `src/rehype/rehype-base-prefix?` (implementation)
+### New file: `src/rehype/rehype-base-prefix.mjs`
 
 A plugin factory: `rehypeBasePrefix(options) => (tree) => void`, where
 `options = { base: string }`.
@@ -72,13 +72,8 @@ without TypeScript load/transform concerns at config time.
 ```js
 import rehypeBasePrefix from './src/rehype/rehype-base-prefix.mjs';
 // ...
-rehypePlugins: [rehypeBasePrefix, rehypeKatex,
-       // note: rehypePlugins is an ARRAY of plugins; existing is [rehypeKatex]
-                    ],
+rehypePlugins: [rehypeKatex, [rehypeBasePrefix, { base: '/academic-portfolio-astro' }]],
 ```
-
-Exact registration:
-`rehypePlugins: [rehypeKatex, [rehypeBasePrefix, { base: '/academic-portfolio-astro' }]]`
 
 `base` is passed explicitly (config already hardcodes `/academic-portfolio-astro`; keeping it in one place, the config). Future-proof: read from the same `base` value the config uses (extract to a shared const in the config file so it can't drift).
 

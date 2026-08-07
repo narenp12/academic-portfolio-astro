@@ -1,6 +1,6 @@
 ---
 name: "Claude Shannon"
-avatar: "shannon.jpg"
+avatar: "me.jpg"
 shortBio: "Mathematician and electrical engineer known as the 'Father of Information Theory'. Pioneer in digital computing and cryptography."
 institution: "MIT, Cambridge MA"
 ---

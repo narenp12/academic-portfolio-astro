@@ -1,5 +1,6 @@
 ---
 import type { DisplayLink } from "../../types";
+import { withBase } from "../../utils/base";
 
 interface Props {
     links: DisplayLink[];
@@ -14,7 +15,7 @@ const { links, className = "" } = Astro.props;
         <div class={`item-links horizontal container-narrow ${className}`}>
             {links.map((link) => (
                 <a
-                    href={link.href}
+                    href={link.external !== false ? link.href : withBase(link.href)}
                     target={link.external !== false ? "_blank" : undefined}
                     rel={
                         link.external !== false

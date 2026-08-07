@@ -5,7 +5,7 @@ export const SITE: SiteConfig = {
     author: "Claude Shannon",
     desc: "Personal academic portfolio and blog of Claude Shannon, Father of Information Theory.",
     title: "Claude Shannon",
-    ogImage: "shannon.webp",
+    ogImage: "me.jpg",
     postPerPage: 5,
     favicon: "/favicon.svg",
     lang: "en",

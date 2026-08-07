@@ -12,7 +12,7 @@ const { links, className = "" } = Astro.props;
 
 {
     links.length > 0 && (
-        <div class={`item-links horizontal container-narrow ${className}`}>
+        <div class={`item-links ${className}`}>
             {links.map((link) => (
                 <a
                     href={link.external !== false ? link.href : withBase(link.href)}

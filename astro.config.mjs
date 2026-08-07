@@ -22,7 +22,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  site: 'https://rubzip.github.io',
+  site: 'https://narenp12.github.io',
   base: '/academic-portfolio-astro',
   integrations: [sitemap()],
 });

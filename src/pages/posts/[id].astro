@@ -1,9 +1,9 @@
 ---
-import { getCollection } from "astro:content";
 import BaseDetail from "../../layouts/BaseDetail.astro";
 import ShareButtons from "../../components/ui/ShareButtons.astro";
 import { getReadingTime } from "../../utils/readingTime";
 import { PAGES, SITE } from "../../config";
+import { getPublishedCollection } from "../../utils/content";
 
 if (PAGES.blog.isActive === false) {
     return Astro.redirect("/404");
@@ -11,12 +11,12 @@ if (PAGES.blog.isActive === false) {
 
 export async function getStaticPaths() {
     if (PAGES.blog.isActive === false) return [];
-    const posts = await getCollection("posts");
+    const posts = await getPublishedCollection("posts");
     const sortedPosts = posts.sort(
-        (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
+        (a: any, b: any) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
     );
 
-    return sortedPosts.map((post, i) => ({
+    return sortedPosts.map((post: any, i: number) => ({
         params: { id: post.id },
         props: {
             post,

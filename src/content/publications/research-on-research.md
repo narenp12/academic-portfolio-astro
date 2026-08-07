@@ -4,6 +4,13 @@ description: "Undergraduate course paper, UCLA Department of Statistics and Data
 date: "2025-03-01"
 author: "Naren Prakash"
 external_url: "https://github.com/narenp12/stats140finalproj"
+links:
+  - label: Dataset code
+    href: "https://github.com/narenp12/RRR-datacreation"
+  - label: Paper
+    href: "https://github.com/narenp12/my_work/blob/main/Undergraduate/140XP_RoRoR/140XP_RoRoR.pdf"
+  - label: URW 2025 slides
+    href: "https://github.com/narenp12/my_work/blob/main/Independent/URW_2025/URW_2025_Slides.pdf"
 tags:
   - Coursework
   - arXiv

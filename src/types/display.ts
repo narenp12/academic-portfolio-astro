@@ -7,6 +7,8 @@ export interface DisplayMeta {
 export interface DisplayLink {
     href: string;
     label: string;
+    /** Defaults to true. Set false for in-site hrefs, which get base-prefixed. */
+    external?: boolean;
 }
 
 export interface ListingItem {
@@ -17,6 +19,8 @@ export interface ListingItem {
     extraInput?: string;
     tags: string[];
     externalUrl?: string;
+    draft?: boolean;
+    links: DisplayLink[];
     image?: string;
 }
 

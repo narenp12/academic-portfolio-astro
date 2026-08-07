@@ -4,6 +4,7 @@ import BaseLayout from "./BaseLayout.astro";
 import BackLink from "../components/ui/BackLink.astro";
 import Tag from "../components/ui/Tag.astro";
 import Icon from "../components/ui/Icon.astro";
+import ContentLinks from "../components/content/ContentLinks.astro";
 import { getDetailItem } from "../utils/adapters";
 import { withBase } from "../utils/base";
 import { SITE } from "../config";
@@ -65,6 +66,8 @@ const ogImage = entry.data.image || SITE.ogImage;
                 ))}
             </div>
         )}
+
+        <ContentLinks links={detail.links} className="mb-4" />
 
         <div class="prose">
             <Content />

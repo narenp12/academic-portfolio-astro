@@ -1,9 +1,9 @@
 ---
-import { getCollection } from "astro:content";
 import BaseDetail from "../../layouts/BaseDetail.astro";
+import { getPublishedCollection } from "../../utils/content";
 
 export async function getStaticPaths() {
-    const entries = await getCollection("teaching");
+    const entries = await getPublishedCollection("teaching");
     return entries.map((entry) => ({
         params: { id: entry.id },
         props: { entry },

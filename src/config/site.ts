@@ -1,7 +1,7 @@
 import type { SiteConfig, ThemeConfig, SettingsConfig, UmamiAnalyticsConfig, AnalyticsConfig } from "../types";
 
 export const SITE: SiteConfig = {
-    website: "https://shannon.github.io/academic-portfolio-astro/",
+    website: "https://narenp12.github.io/academic-portfolio-astro/",
     author: "Naren Prakash",
     desc: "Personal academic portfolio and CV of Naren Prakash, statistician and data scientist.",
     title: "Naren Prakash",

@@ -2,6 +2,9 @@
 title: "Predicting Airbnb prices with geostatistics"
 description: "Ordinary kriging and co-kriging on Austin Airbnb listings, with variogram fitting and cross-validation."
 date: "2024-12-14"
+links:
+  - label: Paper
+    href: "https://github.com/narenp12/my_work/blob/main/Undergraduate/Airbnb_Geostats/Airbnb_Geostats.pdf"
 tags:
   - Coursework
   - Spatial statistics

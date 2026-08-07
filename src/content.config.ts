@@ -2,6 +2,19 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'zod';
 
+const links = z.array(z.object({
+    label: z.string(),
+    // Absolute URL, or a root-relative in-site path that `withBase` will prefix.
+    // Anything else is a typo that would otherwise ship as a dead link.
+    href: z.string().refine(
+        (v) => /^https?:\/\//.test(v) || v.startsWith("/"),
+        { message: "href must be an http(s) URL or start with '/'" },
+    ),
+    // Root-relative hrefs are in-site: set false so they get base-prefixed and
+    // open in the same tab.
+    external: z.boolean().optional(),
+}));
+
 const publications = defineCollection({
     loader: glob({ pattern: "**/*.md", base: "./src/content/publications" }),
     schema: z.object({
@@ -9,7 +22,9 @@ const publications = defineCollection({
         author: z.string().optional(),
         date: z.string().optional(),
         journal: z.string().optional(),
+        draft: z.boolean().optional(),
         external_url: z.string().optional(),
+        links: links.optional(),
         image: z.string().optional(),
         description: z.string().optional(),
         tags: z.array(z.string()).optional(),
@@ -22,6 +37,7 @@ const talks = defineCollection({
         title: z.string(),
         date: z.string().optional(),
         event: z.string().optional(),
+        draft: z.boolean().optional(),
         external_url: z.string().optional(),
         description: z.string().optional(),
         tags: z.array(z.string()).optional(),
@@ -37,6 +53,7 @@ const posts = defineCollection({
         description: z.string().optional(),
         author: z.string().optional(),
         tags: z.array(z.string()).optional(),
+        draft: z.boolean().optional(),
         external_url: z.string().optional(),
         image: z.string().optional(),
     }),
@@ -49,6 +66,7 @@ const teaching = defineCollection({
         institution: z.string().optional(),
         description: z.string().optional(),
         tags: z.array(z.string()).optional(),
+        draft: z.boolean().optional(),
         external_url: z.string().url().optional(),
     }),
 });
@@ -67,9 +85,12 @@ const projects = defineCollection({
     loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
     schema: z.object({
         title: z.string(),
+        date: z.string().optional(),
         description: z.string().optional(),
         tags: z.array(z.string()).optional(),
+        draft: z.boolean().optional(),
         external_url: z.string().optional(),
+        links: links.optional(),
         image: z.string().optional(),
     }),
 });

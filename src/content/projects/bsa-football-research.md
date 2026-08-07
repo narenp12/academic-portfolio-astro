@@ -3,6 +3,9 @@ title: "Defensive play calling in clutch time"
 description: "XGBoost, naive Bayes, and k-means on NFL two-minute-drill defense — predicting EPA, route concepts, and quarterback archetypes."
 date: "2024-12-01"
 external_url: "https://github.com/narenp12/bsaResearch-NP"
+links:
+  - label: Slides
+    href: "https://github.com/narenp12/my_work/blob/main/Undergraduate/BSA_Football_Research/BSA_Football_Research_Slides.pdf"
 tags:
   - Coursework
   - Sports analytics

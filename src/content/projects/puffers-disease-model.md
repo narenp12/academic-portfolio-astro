@@ -2,6 +2,9 @@
 title: "Puffer's Disease — an extended SIR model"
 description: "Compartmental ODE model adding an asymptomatic infectious state and vaccination to the classic SIR structure, with simulation and eigenvalue stability analysis."
 date: "2023-12-01"
+links:
+  - label: Slides
+    href: "https://github.com/narenp12/my_work/blob/main/Undergraduate/Puffers_Disease_Model/Puffers_Disease_Model_Slides.pdf"
 tags:
   - Coursework
   - Mathematical modeling

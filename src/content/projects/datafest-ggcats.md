@@ -2,6 +2,9 @@
 title: "The Trendy City"
 description: "DataFest project treating Chicago commercial real estate as two distinct markets, with two regional targets recommended to the client."
 date: "2024-04-01"
+links:
+  - label: Slides
+    href: "https://github.com/narenp12/my_work/blob/main/Undergraduate/Datafest_ggcats/Datafest_ggcats_Slides.pdf"
 tags:
   - Coursework
   - Competition

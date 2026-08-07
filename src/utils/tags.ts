@@ -1,11 +1,11 @@
-import { getCollection } from 'astro:content';
+import { getPublishedCollection } from './content';
 
 export async function getAllTags() {
-    const publications = await getCollection('publications');
-    const talks = await getCollection('talks');
-    const projects = await getCollection('projects');
-    const posts = await getCollection('posts');
-    const teaching = await getCollection('teaching');
+    const publications = await getPublishedCollection('publications');
+    const talks = await getPublishedCollection('talks');
+    const projects = await getPublishedCollection('projects');
+    const posts = await getPublishedCollection('posts');
+    const teaching = await getPublishedCollection('teaching');
 
     const allEntries = [...publications, ...talks, ...projects, ...posts, ...teaching];
     const tags: Record<string, number> = {};
@@ -28,11 +28,11 @@ export async function getAllTags() {
 export async function getContentByTag(tag: string) {
     const normalizedSearchTag = tag.toLowerCase();
 
-    const publications = await getCollection('publications');
-    const talks = await getCollection('talks');
-    const projects = await getCollection('projects');
-    const posts = await getCollection('posts');
-    const teaching = await getCollection('teaching');
+    const publications = await getPublishedCollection('publications');
+    const talks = await getPublishedCollection('talks');
+    const projects = await getPublishedCollection('projects');
+    const posts = await getPublishedCollection('posts');
+    const teaching = await getPublishedCollection('teaching');
 
     const filterFn = (entry: any) => {
         const entryTags = (entry.data as any).tags || [];

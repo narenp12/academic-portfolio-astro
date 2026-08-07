@@ -1,7 +1,7 @@
 ---
-import { getCollection } from "astro:content";
 import BaseListing from "../../layouts/BaseListing.astro";
 import { SITE, PAGES } from "../../config";
+import { getPublishedCollection } from "../../utils/content";
 
 if (PAGES.blog.isActive === false) {
     return Astro.redirect("/404");
@@ -9,7 +9,7 @@ if (PAGES.blog.isActive === false) {
 
 export async function getStaticPaths({ paginate }: any) {
     if (PAGES.blog.isActive === false) return [];
-    const posts = await getCollection("posts");
+    const posts = await getPublishedCollection("posts");
     const sortedPosts = posts.sort(
         (a: any, b: any) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
     );

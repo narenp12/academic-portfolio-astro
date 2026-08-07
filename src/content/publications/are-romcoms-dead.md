@@ -3,6 +3,15 @@ title: "Are Rom-Coms Dead? A comprehensive analysis of romantic comedies spannin
 description: "Undergraduate course paper, Introduction to Text Mining Using R, UCLA Department of Statistics and Data Science."
 date: "2025-03-01"
 author: "Naren Prakash, Fathima Shaikh, Caleb Williams"
+links:
+  - label: Code
+    href: "https://github.com/narenp12/stats133finalproject"
+  - label: Fine-tuned model
+    href: "https://huggingface.co/D4rthSi/DistilBERT_movie_classifier_133"
+  - label: Paper
+    href: "https://github.com/narenp12/my_work/blob/main/Undergraduate/Are_Romcoms_Dead/Are_Romcoms_Dead.pdf"
+  - label: Slides
+    href: "https://github.com/narenp12/my_work/blob/main/Undergraduate/Are_Romcoms_Dead/Are_Romcoms_Dead_Slides.pdf"
 tags:
   - Coursework
   - Text mining

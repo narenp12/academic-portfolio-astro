@@ -1,8 +1,8 @@
 ---
-import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BaseItemCard from "../components/ui/BaseItemCard.astro";
 import { getListingItem } from "../utils/adapters";
+import { getPublishedCollection, isPublished } from "../utils/content";
 import { withBase } from "../utils/base";
 
 interface Props {
@@ -15,8 +15,9 @@ interface Props {
 
 const { collection, title, subtitle, entries: manualEntries, page } = Astro.props;
 
-let entries = manualEntries || (collection !== "all" ? await getCollection(collection as any) : []);
+let entries = manualEntries || (collection !== "all" ? await getPublishedCollection(collection) : []);
 if (page) entries = page.data;
+entries = entries.filter(isPublished);
 
 const sortedEntries = entries.sort((a: any, b: any) => {
     const dateA = a.data.date ? new Date(a.data.date).getTime() : 0;

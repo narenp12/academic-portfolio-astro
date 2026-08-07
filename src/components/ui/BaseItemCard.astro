@@ -1,6 +1,8 @@
 ---
 import Tag from "./Tag.astro";
 import Icon from "./Icon.astro";
+import ContentLinks from "../content/ContentLinks.astro";
+import type { DisplayLink } from "../../types";
 
 interface Props {
     title: string;
@@ -11,14 +13,19 @@ interface Props {
     extraInput?: string;
     tags?: string[];
     externalUrl?: string;
+    draft?: boolean;
+    links?: DisplayLink[];
 }
 
-const { title, href, description, date, authors, extraInput, tags, externalUrl } = Astro.props;
+const { title, href, description, date, authors, extraInput, tags, externalUrl, draft, links = [] } = Astro.props;
 ---
 
 <article class="card">
     <div class="card-content">
-        <a href={href} class="card-title">{title}</a>
+        <a href={href} class="card-title">
+            {draft && <span class="badge-draft">Draft</span>}
+            {title}
+        </a>
 
         <div class="card-meta">
             {date && (
@@ -52,6 +59,8 @@ const { title, href, description, date, authors, extraInput, tags, externalUrl }
         }
 
         {description && <p class="card-desc">{description}</p>}
+
+        <ContentLinks links={links} />
     </div>
 
     {

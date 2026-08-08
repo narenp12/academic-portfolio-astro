@@ -1,7 +1,7 @@
 ---
 title: "Predicting Airbnb prices with geostatistics"
 description: "Ordinary kriging and co-kriging on Austin Airbnb listings, with variogram fitting and cross-validation."
-date: "2024-12-14"
+date: "2025-04-06"
 links:
   - label: Paper
     href: "https://github.com/narenp12/my_work/blob/main/Undergraduate/Airbnb_Geostats/Airbnb_Geostats.pdf"
@@ -117,4 +117,3 @@ in the residual tail. And ordinary kriging with a constant mean assumes stationa
 whole city, which is a strong assumption for a market with distinct neighborhoods.
 
 ## Materials
-

@@ -1,7 +1,7 @@
 ---
 title: "Research on Research on Research: Analyzing historical trends in statistical and computational research from the 1990s to modern day"
 description: "Undergraduate course paper, UCLA Department of Statistics and Data Science. Presented at UCLA Undergraduate Research Week 2025."
-date: "2025-03-01"
+date: "2025-03-20"
 author: "Naren Prakash"
 external_url: "https://doi.org/10.5281/zenodo.21844279"
 links:

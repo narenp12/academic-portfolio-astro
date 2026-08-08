@@ -1,7 +1,7 @@
 ---
 title: "Graduate earnings across institutions and programs"
 description: "College Scorecard and IPEDS merged to benchmark UCLA graduate earnings against peer institutions, with HDBSCAN peer-group clustering and two delivered dashboards."
-date: "2024-06-01"
+date: "2025-06-09"
 external_url: "https://github.com/narenp12/141XP-dashboard"
 links:
   - label: Slides
@@ -128,4 +128,3 @@ financial metric by subject area.
 
 - [Dashboard code](https://github.com/narenp12/141XP-dashboard) — the Dash/Plotly dashboard
   delivered to the client
-

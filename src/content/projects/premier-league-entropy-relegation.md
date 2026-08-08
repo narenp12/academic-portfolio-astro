@@ -1,7 +1,7 @@
 ---
 title: "Premier League match uncertainty as a relegation signal"
 description: "Shannon entropy of calibrated bookmaker odds as a relegation predictor — 22 seasons of Bet365 prices through a Bayesian hierarchical logistic model."
-date: "2026-07-01"
+date: "2026-04-01"
 draft: true
 external_url: "https://github.com/narenp12/CSAS-Poster-Presentation-Idea"
 tags:

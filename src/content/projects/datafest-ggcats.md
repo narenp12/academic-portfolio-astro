@@ -1,7 +1,7 @@
 ---
 title: "The Trendy City"
 description: "DataFest project treating Chicago commercial real estate as two distinct markets, with two regional targets recommended to the client."
-date: "2024-04-01"
+date: "2025-04-27"
 links:
   - label: Slides
     href: "https://github.com/narenp12/my_work/blob/main/Undergraduate/Datafest_ggcats/Datafest_ggcats_Slides.pdf"
@@ -12,12 +12,12 @@ tags:
 ---
 
 ASA DataFest gives teams a large, unfamiliar dataset and roughly forty-eight hours to find
-something in it worth saying. The 2024 data covered commercial real estate leasing activity in
+something in it worth saying. The 2025 data covered commercial real estate leasing activity in
 Chicago, and the temptation with a city-wide dataset is to model the city as one market. The
 team's central move was to refuse that framing: Chicago behaves as two markets with different
 economics, and a recommendation that averages across them is worse than no recommendation.
 
-ASA DataFest at UCLA, 2024. Team ggcats: Connor Coyne, Madison Ell, Lisa Nguyen, Naren
+ASA DataFest at UCLA, 2025. Team ggcats: Connor Coyne, Madison Ell, Lisa Nguyen, Naren
 Prakash, Caleb Williams.
 
 ## Two markets in one city
@@ -52,4 +52,3 @@ descriptive comparison of leasing activity, rental pricing, building grade, and 
 submarkets. There is no inferential model behind the recommendation and none is claimed.
 
 ## Materials
-

@@ -1,7 +1,7 @@
 ---
 title: "Are Rom-Coms Dead? A comprehensive analysis of romantic comedies spanning from the 1980s to the 2010s"
 description: "Undergraduate course paper, Introduction to Text Mining Using R, UCLA Department of Statistics and Data Science."
-date: "2025-03-01"
+date: "2025-03-21"
 author: "Naren Prakash, Fathima Shaikh, Caleb Williams"
 links:
   - label: Code

@@ -1,7 +1,7 @@
 ---
 title: "figure-gate"
 description: "Mechanical gates for publication figures — colorblind-safe color, composition, and type legibility at print size, checked on the built figure."
-date: "2026-01-01"
+date: "2026-07-22"
 external_url: "https://github.com/narenp12/figure-gate"
 links:
   - label: "Archived"
@@ -128,4 +128,3 @@ same checks when Claude Code builds a figure.
   [10.5281/zenodo.21784218](https://doi.org/10.5281/zenodo.21784218) to pin v0.7.0
 
 **v0.7.0** · MIT · Python ≥ 3.11
-

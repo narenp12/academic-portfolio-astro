@@ -1,7 +1,7 @@
 ---
 title: "Effect of exercise on endorphin levels"
 description: "Randomized basic factorial design testing exercise type and age group against blood endorphin response, powered with G*Power and analyzed by ANOVA and Tukey HSD."
-date: "2024-03-01"
+date: "2024-06-15"
 links:
   - label: Slides
     href: "https://github.com/narenp12/my_work/blob/main/Undergraduate/Endorphins_and_Exercise/Endorphins_and_Exercise_Slides.pdf"
@@ -84,4 +84,3 @@ response.
 - Gambert, S. R. Age-related changes in central nervous system beta-endorphin and ACTH.
 
 ## Materials
-

@@ -1,7 +1,7 @@
 ---
 title: "Interactive statistics teaching site"
 description: "Distribution explorers with live in-browser Python, a Rust-backed free-text grader, and a three-stage CI gate."
-date: "2026-01-01"
+date: "2026-06-25"
 external_url: "https://www.naren-p.com/"
 tags:
   - Software
@@ -81,4 +81,3 @@ scanning, and lockfile-integrity validation.
   distribution explorer with a live prior/posterior update
 - Source is private. [`figure-gate`](/projects/figure-gate/) is the piece of the same authoring
   toolchain that was extracted and released.
-

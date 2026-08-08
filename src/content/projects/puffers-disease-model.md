@@ -1,7 +1,7 @@
 ---
 title: "Puffer's Disease — an extended SIR model"
 description: "Compartmental ODE model adding an asymptomatic infectious state and vaccination to the classic SIR structure, with simulation and eigenvalue stability analysis."
-date: "2023-12-01"
+date: "2022-03-10"
 links:
   - label: Slides
     href: "https://github.com/narenp12/my_work/blob/main/Undergraduate/Puffers_Disease_Model/Puffers_Disease_Model_Slides.pdf"
@@ -93,4 +93,3 @@ complex components: the behavior of an unstable spiral. The stable equilibrium i
 simulations converge to, which is consistent with what the trajectories show.
 
 ## Materials
-

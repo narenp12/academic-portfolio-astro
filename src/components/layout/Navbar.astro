@@ -13,8 +13,8 @@ const currentPath = Astro.url.pathname;
                 const pageKey = isHome
                     ? "home"
                     : link.href.split("/").filter(Boolean)[0];
-                const pageConfig = (PAGES as any)[pageKey];
-                return link.isActive !== false && pageConfig?.active !== false;
+                const pageConfig = PAGES[pageKey];
+                return link.isActive !== false && pageConfig?.isActive !== false;
             }).map((link) => (
                 <li>
                     <a

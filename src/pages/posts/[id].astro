@@ -1,7 +1,6 @@
 ---
 import BaseDetail from "../../layouts/BaseDetail.astro";
 import ShareButtons from "../../components/ui/ShareButtons.astro";
-import { getReadingTime } from "../../utils/readingTime";
 import { PAGES, SITE } from "../../config";
 import { getPublishedCollection } from "../../utils/content";
 
@@ -13,10 +12,11 @@ export async function getStaticPaths() {
     if (PAGES.blog.isActive === false) return [];
     const posts = await getPublishedCollection("posts");
     const sortedPosts = posts.sort(
-        (a: any, b: any) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
+        (a: typeof posts[number], b: typeof posts[number]) =>
+            new Date(b.data.date || 0).getTime() - new Date(a.data.date || 0).getTime(),
     );
 
-    return sortedPosts.map((post: any, i: number) => ({
+    return sortedPosts.map((post: typeof posts[number], i: number) => ({
         params: { id: post.id },
         props: {
             post,
@@ -27,11 +27,10 @@ export async function getStaticPaths() {
 }
 
 const { post, prevPost, nextPost } = Astro.props;
-const readingTime = `${getReadingTime(post.body || "")} min read`;
 const postUrl = new URL(`/posts/${post.id}`, SITE.website).href;
 ---
 
-<BaseDetail collection="posts" id={post.id} readingTime={readingTime}>
+<BaseDetail collection="posts" id={post.id}>
     <nav
         slot="footer"
         class="post-navigation container-narrow flex justify-between mt-24 pt-12 gap-8"
@@ -69,6 +68,6 @@ const postUrl = new URL(`/posts/${post.id}`, SITE.website).href;
         }
     </nav>
     <div slot="share" class="container-narrow">
-        <ShareButtons title={post.data.title} url={postUrl} description={post.data.description} />
+        <ShareButtons title={post.data.title} url={postUrl} />
     </div>
 </BaseDetail>

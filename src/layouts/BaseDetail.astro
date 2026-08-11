@@ -15,14 +15,14 @@ interface Props {
 }
 
 const { collection, id } = Astro.props;
-const entry = (await getEntry(collection, id)) as any;
+const entry = await getEntry(collection, id);
 
 if (!entry) return Astro.redirect("/404");
 
 const { Content } = await render(entry);
 const detail = getDetailItem(entry, collection);
 
-const meta = [];
+const meta: { label: string; value: string; icon: string }[] = [];
 if (detail.date) meta.push({ label: "Date", value: detail.date, icon: "Calendar" });
 if (detail.authors) meta.push({ label: "Author", value: detail.authors, icon: "User" });
 if (detail.extraInput) {
@@ -32,7 +32,7 @@ if (detail.extraInput) {
 }
 
 const description = entry.data.description || detail.description || SITE.desc;
-const ogImage = entry.data.image || SITE.ogImage;
+const ogImage = detail.image || SITE.ogImage;
 ---
 
 <BaseLayout title={detail.title} description={description} ogImage={ogImage} ogType="article">
@@ -50,8 +50,8 @@ const ogImage = entry.data.image || SITE.ogImage;
 
         {meta.length > 0 && (
             <div class="card-meta mb-4">
-                {meta.map((m: any) => (
-                    <span class="flex items-center gap-1">
+                {meta.map((m: { label: string; value: string; icon: string }) => (
+                    <span class="flex items-center gap-2">
                         <Icon name={m.icon} size={14} />
                         <span>{m.value}</span>
                     </span>
@@ -60,7 +60,7 @@ const ogImage = entry.data.image || SITE.ogImage;
         )}
 
         {detail.tags && detail.tags.length > 0 && (
-            <div class="flex gap-2 flex-wrap mb-4">
+            <div class="flex gap-4 flex-wrap mb-4">
                 {detail.tags.map((tag: string) => (
                     <Tag name={tag} size="sm" />
                 ))}

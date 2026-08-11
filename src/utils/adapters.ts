@@ -1,4 +1,28 @@
-import type { ListingItem, DetailItem } from "../types";
+import type { ListingItem, DetailItem, DisplayLink } from "../types";
+
+/** Union of fields the adapters read from a collection entry's `data`.
+ *  Kept structural so any content schema (posts, projects, publications,
+ *  talks, teaching) is assignable without importing astro's generated types. */
+interface ListingData {
+    title: string;
+    description?: string;
+    date?: string;
+    period?: string;
+    author?: string;
+    journal?: string;
+    event?: string;
+    institution?: string;
+    tags?: string[];
+    external_url?: string;
+    draft?: boolean;
+    links?: DisplayLink[];
+    image?: string;
+}
+
+export type ListingEntry = {
+    id: string;
+    data: ListingData;
+};
 
 function formatDate(dateValue: string | Date | undefined): string | undefined {
     if (!dateValue) return undefined;
@@ -10,13 +34,14 @@ function formatDate(dateValue: string | Date | undefined): string | undefined {
     return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
 }
 
-export function getListingItem(entry: any, collection?: string): ListingItem {
+export function getListingItem(entry: ListingEntry): ListingItem {
     const d = entry.data;
     
     return {
         title: d.title,
         description: d.description,
-        date: formatDate(d.date),
+        // A spanning role shows its period verbatim; everything else formats its single date.
+        date: d.period ?? formatDate(d.date),
         authors: d.author,
         extraInput: d.journal || d.event || d.institution,
         tags: d.tags || [],
@@ -27,8 +52,8 @@ export function getListingItem(entry: any, collection?: string): ListingItem {
     };
 }
 
-export function getDetailItem(entry: any, collection: string): DetailItem {
-    const listing = getListingItem(entry, collection);
+export function getDetailItem(entry: ListingEntry, collection: string): DetailItem {
+    const listing = getListingItem(entry);
     
     return {
         ...listing,

@@ -3,6 +3,7 @@ import { getEntry, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Timeline from "../../components/ui/Timeline.astro";
 import { PAGES } from "../../config";
+import { withBase } from "../../utils/base";
 
 if (PAGES.cv.isActive === false) {
     return Astro.redirect("/404");
@@ -16,7 +17,7 @@ if (!cvEntry) {
 }
 
 const { Content } = await render(cvEntry);
-const { name, title, contact = [], sections = [] } = cvEntry.data;
+const { name, title, contact = [], pdf, sections = [] } = cvEntry.data;
 ---
 
 <BaseLayout title={`${name} — Curriculum Vitae`}>
@@ -28,6 +29,35 @@ const { name, title, contact = [], sections = [] } = cvEntry.data;
                 <div class="body mt-3 flex flex-wrap gap-x-4 gap-y-1 opacity-80">
                     {contact.map(c => <span set:html={c} />)}
                 </div>
+            )
+        }
+        {
+            pdf && (
+                <a
+                    class="btn btn-sm mt-4"
+                    href={withBase(pdf)}
+                    download
+                    aria-label={`Download ${name} CV as PDF`}
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="mr-2"
+                        aria-hidden="true"
+                    >
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Download PDF
+                </a>
             )
         }
     </header>
@@ -53,7 +83,7 @@ const { name, title, contact = [], sections = [] } = cvEntry.data;
                             }
                             if (block.type === "list") {
                                 return (
-                                    <ul class="list-disc pl-5 space-y-2 mt-4">
+                                    <ul class="list-disc pl-5 mb-4 mt-4">
                                         {block.items.map(i => <li><span set:html={i} /></li>)}
                                     </ul>
                                 );

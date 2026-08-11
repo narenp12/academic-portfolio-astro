@@ -1,11 +1,12 @@
 ---
 name: "Naren Prakash"
-title: "Statistician and Data Scientist"
+title: "Statistician and machine learning practitioner"
 contact:
-  - 'narenprax@gmail.com'
+  - '<a href="mailto:narenprax@gmail.com">narenprax@gmail.com</a>'
   - '<a href="https://naren-p.com">naren-p.com</a>'
   - '<a href="https://linkedin.com/in/naren-p">linkedin.com/in/naren-p</a>'
   - '<a href="https://github.com/narenp12">github.com/narenp12</a>'
+pdf: "/naren-prakash-cv.pdf"
 sections:
   - heading: "Education"
     blocks:

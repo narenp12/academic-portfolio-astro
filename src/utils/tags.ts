@@ -11,7 +11,7 @@ export async function getAllTags() {
     const tags: Record<string, number> = {};
 
     allEntries.forEach(entry => {
-        const entryTags = (entry.data as any).tags || [];
+        const entryTags = entry.data.tags || [];
         entryTags.forEach((tag: string) => {
             const normalizedTag = tag.trim().toLowerCase();
             if (normalizedTag) {
@@ -34,20 +34,20 @@ export async function getContentByTag(tag: string) {
     const posts = await getPublishedCollection('posts');
     const teaching = await getPublishedCollection('teaching');
 
-    const filterFn = (entry: any) => {
-        const entryTags = (entry.data as any).tags || [];
+    const filterFn = (entry: { data: { tags?: string[] | undefined; date?: string | undefined } }) => {
+        const entryTags = entry.data.tags || [];
         return entryTags.some((t: string) => t.toLowerCase() === normalizedSearchTag);
     };
 
     return [
-        ...publications.filter(filterFn).map(e => ({ ...e, collection: 'publications' })),
-        ...talks.filter(filterFn).map(e => ({ ...e, collection: 'talks' })),
-        ...projects.filter(filterFn).map(e => ({ ...e, collection: 'projects' })),
-        ...posts.filter(filterFn).map(e => ({ ...e, collection: 'posts' })),
-        ...teaching.filter(filterFn).map(e => ({ ...e, collection: 'teaching' })),
+        ...publications.filter(filterFn).map(e => ({ ...e, collection: 'publications' as const })),
+        ...talks.filter(filterFn).map(e => ({ ...e, collection: 'talks' as const })),
+        ...projects.filter(filterFn).map(e => ({ ...e, collection: 'projects' as const })),
+        ...posts.filter(filterFn).map(e => ({ ...e, collection: 'posts' as const })),
+        ...teaching.filter(filterFn).map(e => ({ ...e, collection: 'teaching' as const })),
     ].sort((a, b) => {
-        const dateA = new Date((a.data as any).date || 0);
-        const dateB = new Date((b.data as any).date || 0);
+        const dateA = new Date((a.data as { date?: string }).date || 0);
+        const dateB = new Date((b.data as { date?: string }).date || 0);
         return dateB.getTime() - dateA.getTime();
     });
 }

@@ -128,10 +128,10 @@ const jsonLd = {
         <ClientRouter />
 
         {
-            (ANALYTICS.umami.websiteId || ANALYTICS.ga4Id) && (
+            (ANALYTICS.umami?.websiteId || ANALYTICS.ga4Id) && (
                 <script is:inline define:vars={{
-                    umamiId: ANALYTICS.umami.websiteId,
-                    umamiSrc: ANALYTICS.umami.src,
+                    umamiId: ANALYTICS.umami?.websiteId,
+                    umamiSrc: ANALYTICS.umami?.src,
                     ga4Id: ANALYTICS.ga4Id
                 }}>
                     let analyticsLoaded = false;

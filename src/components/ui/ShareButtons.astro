@@ -4,10 +4,9 @@ import Icon from "./Icon.astro";
 interface Props {
     title: string;
     url: string;
-    description?: string;
 }
 
-const { title, url, description } = Astro.props;
+const { title, url } = Astro.props;
 
 const shareUrls = {
     twitter: `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`,
@@ -17,9 +16,9 @@ const shareUrls = {
 };
 ---
 
-<div class="flex items-center gap-4 mt-8">
+<div class="flex items-center gap-8 mt-8">
     <span class="body-sm font-semibold" style="opacity: 0.75;">Share:</span>
-    <div class="flex gap-2">
+    <div class="flex gap-4">
         <a href={shareUrls.twitter} target="_blank" rel="noopener noreferrer" aria-label="Share on Twitter" class="icon-btn">
             <Icon name="Twitter" size={24} />
         </a>

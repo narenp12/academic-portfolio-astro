@@ -2,25 +2,26 @@ import rss from "@astrojs/rss";
 import { SITE, PAGES } from "../config";
 import { getPublishedCollection } from "../utils/content";
 import { withBase } from "../utils/base";
+import type { APIContext } from "astro";
 
-export async function GET(context: any) {
+export async function GET(context: APIContext) {
     const posts = PAGES.blog.isActive !== false ? await getPublishedCollection("posts") : [];
     const publications = PAGES.publications.isActive !== false ? await getPublishedCollection("publications") : [];
 
     const items = [
-        ...posts.map((post: any) => ({
+        ...posts.map((post: typeof posts[number]) => ({
             title: post.data.title,
-            pubDate: post.data.date,
+            pubDate: new Date(post.data.date || 0),
             description: post.data.description,
             link: withBase(`/posts/${post.id}/`),
         })),
-        ...publications.map((pub: any) => ({
+        ...publications.map((pub: typeof publications[number]) => ({
             title: `[Publication] ${pub.data.title}`,
-            pubDate: pub.data.date,
+            pubDate: new Date(pub.data.date || 0),
             description: pub.data.description || `Published in ${pub.data.journal || 'Journal'}`,
             link: withBase(`/publications/${pub.id}/`),
         })),
-    ].sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime());
+    ].sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());
 
     return rss({
         title: SITE.title,

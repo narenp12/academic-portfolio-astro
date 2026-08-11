@@ -23,7 +23,7 @@ const darkThemes = Object.entries(THEMES).filter(([_, t]) => t.isDark);
                     {
                         lightThemes.map(
                             ([themeName, colors]: [string, any]) => (
-                                <div class="flex flex-col gap-2">
+                                <div class="flex flex-col gap-4">
                                     <h3 class="mono font-bold uppercase tracking-tighter" style="opacity: 0.6;">
                                         {themeName.replace('light_', '')}
                                     </h3>
@@ -61,7 +61,7 @@ const darkThemes = Object.entries(THEMES).filter(([_, t]) => t.isDark);
                     {
                         darkThemes.map(
                             ([themeName, colors]: [string, any]) => (
-                                <div class="flex flex-col gap-2">
+                                <div class="flex flex-col gap-4">
                                     <h3 class="mono font-bold uppercase tracking-tighter" style="opacity: 0.6;">
                                         {themeName.replace('dark_', '')}
                                     </h3>

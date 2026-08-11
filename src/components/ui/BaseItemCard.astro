@@ -18,6 +18,25 @@ interface Props {
 }
 
 const { title, href, description, date, authors, extraInput, tags, externalUrl, draft, links = [] } = Astro.props;
+
+// The external link sits next to specifically labelled links (Paper, Docs, Slides), so it names
+// its own destination rather than saying "View" and leaving the host to be guessed.
+const EXTERNAL_HOST_LABELS: Record<string, string> = {
+    "github.com": "GitHub",
+    "doi.org": "DOI",
+    "pypi.org": "PyPI",
+    "huggingface.co": "Hugging Face",
+    "kaggle.com": "Kaggle",
+};
+
+function externalLabel(url: string): string {
+    try {
+        const host = new URL(url).hostname.replace(/^www\./, "");
+        return EXTERNAL_HOST_LABELS[host] ?? host;
+    } catch {
+        return "View";
+    }
+}
 ---
 
 <article class="card">
@@ -29,19 +48,19 @@ const { title, href, description, date, authors, extraInput, tags, externalUrl, 
 
         <div class="card-meta">
             {date && (
-                <span class="flex items-center gap-1">
+                <span class="flex items-center gap-2">
                     <Icon name="Calendar" size={24} />
                     <span>{date}</span>
                 </span>
             )}
             {authors && (
-                <span class="flex items-center gap-1">
+                <span class="flex items-center gap-2">
                     <Icon name="User" size={24} />
                     <span>{authors}</span>
                 </span>
             )}
             {extraInput && (
-                <span class="flex items-center gap-1">
+                <span class="flex items-center gap-2">
                     <Icon name="Institution" size={24} />
                     <span>{extraInput}</span>
                 </span>
@@ -50,7 +69,7 @@ const { title, href, description, date, authors, extraInput, tags, externalUrl, 
 
         {
             tags && tags.length > 0 && (
-                <div class="flex gap-2 flex-wrap mb-3">
+                <div class="flex gap-4 flex-wrap mb-3">
                     {tags.map((tag) => (
                         <Tag name={tag} size="sm" />
                     ))}
@@ -67,7 +86,7 @@ const { title, href, description, date, authors, extraInput, tags, externalUrl, 
         externalUrl && (
             <div class="flex-shrink-0">
                 <a href={externalUrl} target="_blank" rel="noopener noreferrer" class="card-link">
-                    View
+                    {externalLabel(externalUrl)} &rarr;
                 </a>
             </div>
         )

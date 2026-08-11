@@ -25,7 +25,7 @@ const { items } = Astro.props;
                     <div class="timeline-line flex-1 w-[2px] bg-border my-2" />
                 </div>
                 <div class="timeline-content pb-8 flex-1">
-                    <div class="entry-header flex justify-between items-baseline gap-4 mb-1">
+                    <div class="entry-header flex justify-between items-baseline gap-8 mb-1">
                         <h3 class="title-md transition-colors duration-200">
                             {item.title}
                         </h3>
@@ -43,7 +43,7 @@ const { items } = Astro.props;
                         </div>
                     )}
                     {item.bullets && item.bullets.length > 0 && (
-                        <ul class="body list-disc pl-5 mt-2 space-y-1">
+                        <ul class="body list-disc pl-5 mt-2 mb-2">
                             {item.bullets.map((b) => <li>{b}</li>)}
                         </ul>
                     )}

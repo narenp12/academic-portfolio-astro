@@ -10,7 +10,7 @@ if (PAGES.talks.isActive === false) {
 export async function getStaticPaths() {
     if (PAGES.talks.isActive === false) return [];
     const talks = await getPublishedCollection("talks");
-    return talks.map((talk: any) => ({
+    return talks.map((talk: typeof talks[number]) => ({
         params: { id: talk.id },
         props: { talk },
     }));

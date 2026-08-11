@@ -68,6 +68,10 @@ const teaching = defineCollection({
         tags: z.array(z.string()).optional(),
         draft: z.boolean().optional(),
         external_url: z.string().url().optional(),
+        // Teaching entries are roles held over a span, not artifacts published on a day.
+        // `period` is what the card shows; `date` is the role's start, used only to sort.
+        period: z.string().optional(),
+        date: z.string().optional(),
     }),
 });
 
@@ -110,6 +114,7 @@ const cv = defineCollection({
         name: z.string(),
         title: z.string(),
         contact: z.array(z.string()).optional(),
+        pdf: z.string().optional(),
         sections: z.array(z.object({
             heading: z.string(),
             blocks: z.array(z.discriminatedUnion("type", [

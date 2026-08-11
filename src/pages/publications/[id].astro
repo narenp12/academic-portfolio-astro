@@ -10,7 +10,7 @@ if (PAGES.publications.isActive === false) {
 export async function getStaticPaths() {
     if (PAGES.publications.isActive === false) return [];
     const publications = await getPublishedCollection("publications");
-    return publications.map((pub: any) => ({
+    return publications.map((pub: typeof publications[number]) => ({
         params: { id: pub.id },
         props: { pub },
     }));

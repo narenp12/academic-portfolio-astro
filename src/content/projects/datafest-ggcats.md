@@ -6,7 +6,6 @@ links:
   - label: Slides
     href: "https://github.com/narenp12/my_work/blob/main/Undergraduate/Datafest_ggcats/Datafest_ggcats_Slides.pdf"
 tags:
-  - Coursework
   - Competition
   - Exploratory analysis
 ---

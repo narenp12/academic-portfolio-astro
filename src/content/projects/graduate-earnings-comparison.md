@@ -7,7 +7,7 @@ links:
   - label: Slides
     href: "https://github.com/narenp12/my_work/blob/main/Undergraduate/Graduate_Earnings_Comparison/Graduate_Earnings_Comparison_Slides.pdf"
 tags:
-  - Coursework
+  - Consulting
   - Regression
   - Clustering
 ---

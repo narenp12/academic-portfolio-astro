@@ -7,7 +7,6 @@ links:
   - label: Slides
     href: "https://github.com/narenp12/my_work/blob/main/Undergraduate/BSA_Football_Research/BSA_Football_Research_Slides.pdf"
 tags:
-  - Coursework
   - Sports analytics
   - XGBoost
 ---

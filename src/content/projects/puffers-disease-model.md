@@ -8,7 +8,6 @@ links:
 tags:
   - Coursework
   - Mathematical modeling
-  - ODEs
 ---
 
 A compartmental disease model built on the SIR structure, extended with a fourth state and a

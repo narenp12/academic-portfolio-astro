@@ -1,7 +1,7 @@
 ---
 title: "Out-of-memory data generator"
 description: "Dask-backed batch generator that trains on datasets larger than memory, scaling an existing Keras framework past 10× its tested size."
-date: "2024-12-23"
+date: "2024-09-29"
 tags:
   - Industry
   - Machine learning

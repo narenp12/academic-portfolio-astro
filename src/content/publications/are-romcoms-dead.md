@@ -14,7 +14,6 @@ links:
     href: "https://github.com/narenp12/my_work/blob/main/Undergraduate/Are_Romcoms_Dead/Are_Romcoms_Dead_Slides.pdf"
 tags:
   - Coursework
-  - Text mining
   - Topic modeling
 ---
 

@@ -25,6 +25,7 @@ interface Props {
     ogImage?: string;
     ogType?: "website" | "article";
     robots?: "index, follow" | "noindex, nofollow";
+    extraStyles?: string[];
 }
 
 const { 
@@ -32,7 +33,8 @@ const {
     description = SITE.desc, 
     ogImage = SITE.ogImage,
     ogType = "website",
-    robots = "index, follow"
+    robots = "index, follow",
+    extraStyles = []
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || SITE.website);
@@ -100,6 +102,10 @@ const jsonLd = {
 
         <!-- Canonical URL -->
         <link rel="canonical" href={canonicalURL} />
+
+        {extraStyles.map((href: string) => (
+            <link rel="stylesheet" href={href} />
+        ))}
 
         <!-- General Meta Tags -->
         <title>{title} | {SITE.title}</title>

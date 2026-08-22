@@ -5,7 +5,7 @@ import BackLink from "../components/ui/BackLink.astro";
 import Tag from "../components/ui/Tag.astro";
 import Icon from "../components/ui/Icon.astro";
 import ContentLinks from "../components/content/ContentLinks.astro";
-import MathStyles from "../components/content/MathStyles.astro";
+import katexCssUrl from "katex/dist/katex.min.css?url";
 import { getDetailItem } from "../utils/adapters";
 import { withBase } from "../utils/base";
 import { SITE } from "../config";
@@ -40,7 +40,7 @@ const description = entry.data.description || detail.description || SITE.desc;
 const ogImage = detail.image || SITE.ogImage;
 ---
 
-<BaseLayout title={detail.title} description={description} ogImage={ogImage} ogType="article">
+<BaseLayout title={detail.title} description={description} ogImage={ogImage} ogType="article" extraStyles={hasMath ? [katexCssUrl] : undefined}>
     <div class="flex justify-between items-center mb-4">
         <BackLink href={withBase(detail.backHref)} label={collection} />
         {detail.externalUrl && (
@@ -51,7 +51,6 @@ const ogImage = detail.image || SITE.ogImage;
     </div>
 
     <article>
-        {hasMath && <MathStyles />}
         <h1 class="page-title mb-4">{detail.title}</h1>
 
         {meta.length > 0 && (

@@ -1,6 +1,7 @@
 ---
 import { SITE, THEME_CONFIG, THEMES } from "../config";
 import { withBase } from "../utils/base";
+import themeScript from "../scripts/theme";
 import { ClientRouter } from "astro:transitions";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
@@ -71,34 +72,7 @@ const themeDark = THEMES[themeDarkKey] || THEMES.dark_default;
 
         <ClientRouter />
 
-        <script is:inline define:vars={{ allowDark: THEME_CONFIG.lightAndDark }}>
-            function setTheme() {
-                const theme = (() => {
-                    if (!allowDark) return "light";
-                    if (
-                        typeof localStorage !== "undefined" &&
-                        localStorage.getItem("theme")
-                    ) {
-                        return localStorage.getItem("theme");
-                    }
-                    if (
-                        window.matchMedia("(prefers-color-scheme: dark)")
-                            .matches
-                    ) {
-                        return "dark";
-                    }
-                    return "light";
-                })();
-
-                document.documentElement.setAttribute("data-theme", theme);
-                if (allowDark) {
-                    localStorage.setItem("theme", theme);
-                }
-            }
-
-            setTheme();
-            document.addEventListener("astro:after-swap", setTheme);
-        </script>
+        <script is:inline set:html={themeScript.replaceAll("__ALLOW_DARK__", String(THEME_CONFIG.lightAndDark))}></script>
     </head>
     <body class="bg-background text-foreground transition-colors duration-300 min-h-screen p-10">
         <div class="max-w-[1600px] mx-auto">

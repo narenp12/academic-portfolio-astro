@@ -4,6 +4,7 @@ import { ClientRouter } from "astro:transitions";
 import LeftSidebar from "../components/layout/LeftSidebar.astro";
 import RightMain from "../components/layout/RightMain.astro";
 import { withBase } from "../utils/base";
+import themeScript from "../scripts/theme";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
@@ -173,49 +174,7 @@ const jsonLd = {
                 </script>
             )
         }
-        <script is:inline>
-            function setTheme() {
-                const theme = (() => {
-                    if (
-                        typeof localStorage !== "undefined" &&
-                        localStorage.getItem("theme")
-                    ) {
-                        return localStorage.getItem("theme");
-                    }
-                    if (
-                        window.matchMedia("(prefers-color-scheme: dark)")
-                            .matches
-                    ) {
-                        return "dark";
-                    }
-                    return "light";
-                })();
-
-                document.documentElement.setAttribute("data-theme", theme);
-                localStorage.setItem("theme", theme);
-            }
-
-            setTheme();
-            document.addEventListener("astro:after-swap", setTheme);
-
-            function initToggle() {
-                const toggle = document.getElementById("theme-toggle");
-                if (toggle) {
-                    toggle.addEventListener("click", () => {
-                        const current =
-                            document.documentElement.getAttribute("data-theme");
-                        const next = current === "dark" ? "light" : "dark";
-                        document.documentElement.setAttribute(
-                            "data-theme",
-                            next,
-                        );
-                        localStorage.setItem("theme", next);
-                    });
-                }
-            }
-
-            document.addEventListener("astro:page-load", initToggle);
-        </script>
+        <script is:inline set:html={themeScript.replaceAll("__ALLOW_DARK__", "true")}></script>
     </head>
     <body
         class="bg-background text-foreground transition-colors duration-300 min-h-screen"

@@ -15,6 +15,7 @@ interface ListingData {
     tags?: string[];
     external_url?: string;
     draft?: boolean;
+    featured?: boolean;
     links?: DisplayLink[];
     image?: string;
 }

@@ -1,9 +1,9 @@
 import type { SiteConfig, ThemeConfig, SettingsConfig, UmamiAnalyticsConfig, AnalyticsConfig } from "../types";
 
 export const SITE: SiteConfig = {
-    website: "https://narenp12.github.io/academic-portfolio-astro/",
+    website: "https://narenp12.github.io/",
     author: "Naren Prakash",
-    desc: "Personal academic portfolio and CV of Naren Prakash, statistician and data scientist.",
+    desc: "Naren Prakash — Bayesian and sequential inference. Academic portfolio, papers, and CV.",
     title: "Naren Prakash",
     ogImage: "me.jpg",
     postPerPage: 5,
@@ -13,14 +13,16 @@ export const SITE: SiteConfig = {
 
 export const THEME_CONFIG: ThemeConfig = {
     lightAndDark: true,
-    themeLight: "light_default",
-    themeDark: "dark_notepad",
+    themeLight: "light_carbon",
+    themeDark: "dark_carbon",
 };
 
 export const SETTINGS: SettingsConfig = {
-    showTagsInNavbar: true,
+    showTagsInNavbar: false,
     showRSSInFooter: true,
-    addDevToolsInProduction: true,
+    // Palette/theme visualizers are authoring aids, not portfolio pages — keep them out of
+    // anything an admissions reader can reach.
+    addDevToolsInProduction: false,
 };
 
 const umami: UmamiAnalyticsConfig = {

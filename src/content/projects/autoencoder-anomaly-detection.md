@@ -2,6 +2,7 @@
 title: "Transformer autoencoder for predictive maintenance"
 description: "Reconstruction autoencoder over truck sensor streams, flagging anomalous readings in real time from reconstruction error."
 date: "2024-09-30"
+featured: true
 tags:
   - Industry
   - Machine learning

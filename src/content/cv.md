@@ -1,9 +1,9 @@
 ---
 name: "Naren Prakash"
-title: "Statistician and machine learning practitioner"
+title: "Bayesian and sequential inference"
 contact:
   - '<a href="mailto:narenprax@gmail.com">narenprax@gmail.com</a>'
-  - '<a href="https://naren-p.com">naren-p.com</a>'
+  - '<a href="https://narenp12.github.io">narenp12.github.io</a>'
   - '<a href="https://linkedin.com/in/naren-p">linkedin.com/in/naren-p</a>'
   - '<a href="https://github.com/narenp12">github.com/narenp12</a>'
 pdf: "/naren-prakash-cv.pdf"
@@ -20,7 +20,7 @@ sections:
   - heading: "Research Interests"
     blocks:
       - type: "prose"
-        text: "Time series forecasting and anomaly detection; Bayesian and sequential inference; topic modeling and NLP over scientific corpora; reproducible and accessible statistical computing."
+        text: "Bayesian and sequential inference — how an estimate should be formed and revised when observations arrive in order rather than all at once. Applied through time series forecasting and anomaly detection, topic modeling over scientific corpora, and reproducible and accessible statistical computing."
   - heading: "Research Experience"
     blocks:
       - type: "timeline"
@@ -58,10 +58,10 @@ sections:
             location: "Remote"
             period: "Jun 2026 - present"
             bullets:
-              - "Own end-to-end design of a Bayesian statistics module for an upper-division UCLA course; translate current research literature into lecture material, worked estimation examples, and graded assignments packaged for instructor reuse."
-              - "Write original expositions of each method's estimation approach and its assumptions, with original diagrams of estimator and posterior behavior, sufficient for an instructor to teach the method from the write-up alone."
-              - "Devised per-student parameterized assignments — variant parameters hashed from each student identifier, answers checked against known analytic results — resistant to answer-sharing and language-model submissions."
-              - "Built the authoring toolchain solo (see Software) and produced a test-backed Jupyter notebook assignment deployed in Canvas."
+              - "Designing a Bayesian statistics module for an upper-division UCLA course: lecture material, worked estimation examples, and graded assignments, written so another instructor can teach them."
+              - "Writing expositions of each method's estimation approach and its assumptions, with diagrams of estimator and posterior behavior."
+              - "Built per-student parameterized assignments — variant parameters hashed from each student identifier, answers checked against known analytic results — so that answers do not transfer between students."
+              - "Wrote the figure-authoring toolchain the module uses (see Software); first assignment is a test-backed Jupyter notebook deployed in Canvas."
           - role: "Module Director"
             subtitle: "CityLab at UCLA"
             location: "Los Angeles, CA"
@@ -87,7 +87,7 @@ sections:
             period: "Jun 2024 - Sep 2024"
             bullets:
               - "Researched time series modeling for predictive maintenance over six to nine months of second-resolution truck-sensor telemetry, targeting failures that put field operators at risk of injury."
-              - "Built and trained a transformer model for sequential anomaly detection from scratch, reaching 92% precision at 95% accuracy on held-out data under a validation split keeping training and evaluation periods non-overlapping in time."
+              - "Built and trained a transformer model for sequential anomaly detection from scratch, reaching 92% precision on held-out data under a validation split keeping training and evaluation periods non-overlapping in time; recall and the anomaly base rate are internal."
               - "Benchmarked competing estimators for the same forecasting problem by reproducing published approaches against established baselines on common held-out data; documented which performed best under which conditions."
               - "Wrote a Dask multiprocessing pipeline generating and streaming synthetic training data matched to the observed telemetry distribution, clearing a throughput bottleneck on CUDA-accelerated training."
           - role: "Data Analyst Intern"
@@ -109,7 +109,7 @@ sections:
       - type: "list"
         items:
           - "<strong>figure-gate</strong> (2026 - present · Python, sole author) — CI-gated, pip-packaged pipeline generating statistical diagrams — distributions, posterior updates, uncertainty intervals — under colorblind-accessible palettes (Okabe-Ito, Viridis); the authoring toolchain for the UCLA Bayesian module, packaged and licensed for reuse. <a class=\"doi-chip\" href=\"https://doi.org/10.5281/zenodo.21784217\"><span class=\"doi-chip-label\">Archived</span>10.5281/zenodo.21784217</a>"
-          - "<strong>naren-p.com interactive teaching site</strong> (2026 - present · Astro, TypeScript, Rust) — D3 distribution explorers with live editable Python via a Pyodide web worker; a Rust corpus tool behind an in-browser grader scoring free-text explanations against on-device WASM embeddings; three-stage CI gate on every push (type checks, lint, Vitest, Playwright, axe-core, supply-chain audits)."
+          - "<strong>Interactive statistics teaching site</strong> (2026 - present · TypeScript, Rust) — browser-native distribution explorers that let a student vary a prior or a sample size and watch the posterior move, with live editable Python; an automated grader scoring free-text explanations of method assumptions. Built to make estimation behavior visible without local installation. <a href=\"https://naren-p.com\">naren-p.com</a>"
   - heading: "Technical Skills"
     blocks:
       - type: "list"
@@ -118,15 +118,13 @@ sections:
           - "<strong>Languages</strong> — Python (NumPy, SciPy, Pandas, Polars, scikit-learn, PyTorch, Transformers, Dask), R (base, Tidyverse), SQL, Rust (PyO3), TypeScript."
           - "<strong>Data systems</strong> — Microsoft Azure (Synapse Analytics, Data Factory), ETL/ELT pipeline design, batch and streaming processing, Apache Spark, DuckDB."
           - "<strong>Graphics</strong> — matplotlib, D3, Plotly/Dash, Power BI; colorblind-safe and accessible statistical graphics."
-          - "<strong>Tools</strong> — Git, CI/CD, Linux/Unix, CUDA, Jupyter, LaTeX and Typst, agentic coding with Claude Code."
+          - "<strong>Tools</strong> — Git, CI/CD, Linux/Unix, CUDA, Jupyter, LaTeX and Typst."
   - heading: "Languages"
     blocks:
       - type: "prose"
         text: "English (native) · Tamil (receptive) · Spanish (basic) · Korean (basic)"
   - heading: "References"
     blocks:
-      - type: "list"
-        items:
-          - "<strong>Vivian Lew</strong> — Senior Continuing Lecturer, Department of Statistics and Data Science, UCLA"
-          - "<strong>Nicolas Christou</strong> — Senior Continuing Lecturer, Department of Statistics and Data Science, UCLA"
+      - type: "prose"
+        text: "Available on request."
 ---

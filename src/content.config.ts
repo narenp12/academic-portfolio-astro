@@ -93,6 +93,9 @@ const projects = defineCollection({
         description: z.string().optional(),
         tags: z.array(z.string()).optional(),
         draft: z.boolean().optional(),
+        // Lifts an entry into the "Selected work" group on the listing page. Keep this to a
+        // handful — the point is a shortlist, and every extra flag dilutes the ones before it.
+        featured: z.boolean().optional(),
         external_url: z.string().optional(),
         links: links.optional(),
         image: z.string().optional(),

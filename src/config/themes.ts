@@ -38,5 +38,23 @@ export const THEMES: Record<string, Theme> = {
         muted: '#8a7d71',
         border: '#3d342d',
         accent: '#d97757',
+    },
+    light_carbon: {
+        background: "#ffffff",
+        surface: "#f4f4f4",
+        foreground: "#161616",
+        muted: "#525252",
+        border: "#e0e0e0",
+        accent: "#0f62fe",
+        isDark: false,
+    },
+    dark_carbon: {
+        background: "#161616",
+        surface: "#262626",
+        foreground: "#f4f4f4",
+        muted: "#c6c6c6",
+        border: "#393939",
+        accent: "#78a9ff",
+        isDark: true,
     }
 };

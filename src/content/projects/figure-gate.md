@@ -2,6 +2,7 @@
 title: "figure-gate"
 description: "Mechanical gates for publication figures — colorblind-safe color, composition, and type legibility at print size, checked on the built figure."
 date: "2026-07-22"
+featured: true
 external_url: "https://github.com/narenp12/figure-gate"
 links:
   - label: "Archived"

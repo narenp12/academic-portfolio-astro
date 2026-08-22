@@ -13,7 +13,7 @@ export default defineConfig({
     remarkPlugins: [remarkMath],
     rehypePlugins: [
       rehypeKatex,
-      [rehypeBasePrefix, { base: '/academic-portfolio-astro' }],
+      [rehypeBasePrefix, { base: '' }],
     ],
   },
   build: {
@@ -23,6 +23,5 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   site: 'https://narenp12.github.io',
-  base: '/academic-portfolio-astro',
   integrations: [sitemap()],
 });

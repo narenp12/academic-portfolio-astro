@@ -755,6 +755,24 @@ a.doi-chip:hover,
     gap: 2rem;
 }
 
+/* Divides a listing into selected work and everything else. Only rendered when a
+   collection actually has featured entries — a lone heading over one group is noise. */
+.list-group-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--foreground);
+    opacity: 0.55;
+    margin: 0 0 1.5rem;
+}
+
+.list-group + .list-group {
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+}
+
 /* Pagination */
 .pagination {
     display: flex;

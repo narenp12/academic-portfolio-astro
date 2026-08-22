@@ -6,16 +6,16 @@ export const PAGES: PagesConfig = {
         subtitle: "",
         isActive: true,
     },
-    // No posts written yet. Flip isActive back to true once src/content/posts/ has entries —
-    // an empty Blog tab in the nav is worse than no tab.
     blog: {
         title: "Blog",
         subtitle: "",
-        isActive: false,
+        isActive: true,
     },
+    // Deliberately not "Publications" — nothing here is peer reviewed, and a reader who clicks
+    // that heading and finds coursework discounts everything else on the site.
     publications: {
-        title: "Publications",
-        subtitle: "Undergraduate course papers and preprints. Not peer reviewed.",
+        title: "Papers & Preprints",
+        subtitle: "Undergraduate research and course papers, with code and data for each. None peer reviewed.",
         isActive: true,
     },
     talks: {
@@ -25,7 +25,7 @@ export const PAGES: PagesConfig = {
     },
     projects: {
         title: "Code & Projects",
-        subtitle: "Coursework, industry work, and released software.",
+        subtitle: "Released software and research code. Selected work first, everything else below it.",
         isActive: true,
     },
     teaching: {

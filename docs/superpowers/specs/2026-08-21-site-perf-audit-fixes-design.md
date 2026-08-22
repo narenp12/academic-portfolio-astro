@@ -56,6 +56,21 @@ Net: 7 font files → 2 variable files covering all used weights (400–800).
   - Dark-mode toggle works on both base and dev-tools layouts.
   - Reading time appears on post cards/detail.
 
+## Risks & Mitigations
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| `$` in prose/code triggers false-positive math detection | Low (extra ~25KB on one page) | Accepted; switch that page to a frontmatter `math: false` opt-out if it ever matters |
+| Variable font name change breaks font stack | Medium (fallback font renders) | Update all `font-family` references in global.css; visual check on build preview before commit |
+| Theme script extraction changes init timing | Medium (FOUC/flash) | Script stays in `<head>` via layout import (is:inline semantics preserved); verify dark-mode on cold load |
+| Type fixes ripple into page code | Low (build errors surface immediately) | Fix incrementally; `astro check` after each file |
+
+## Alternatives considered (summary)
+
+- **Fonts:** trimming static weights rejected — CSS uses all of 400–800, so no file savings vs. variable font.
+- **Theme JS:** leaving duplication in place rejected — two copies will drift as features change.
+- **inlineStylesheets `'never'`:** rejected — loses free inlining of small critical chunks that `'auto'` keeps.
+
 ## Out of scope
 
 - Content edits themselves.

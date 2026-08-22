@@ -30,3 +30,6 @@ pnpm-debug.log*
 
 # claude debug config
 .claude/launch.json
+
+# internal design specs and implementation plans (not for public repo)
+docs/superpowers/

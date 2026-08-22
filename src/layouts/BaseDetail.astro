@@ -5,6 +5,7 @@ import BackLink from "../components/ui/BackLink.astro";
 import Tag from "../components/ui/Tag.astro";
 import Icon from "../components/ui/Icon.astro";
 import ContentLinks from "../components/content/ContentLinks.astro";
+import MathStyles from "../components/content/MathStyles.astro";
 import { getDetailItem } from "../utils/adapters";
 import { withBase } from "../utils/base";
 import { SITE } from "../config";
@@ -20,6 +21,10 @@ const entry = await getEntry(collection, id);
 if (!entry) return Astro.redirect("/404");
 
 const { Content } = await render(entry);
+// Pages whose body contains math delimiters ($..$, $$..$$, \(..\), \[....\])
+// pull in the KaTeX stylesheet; everything else skips the ~25KB.
+const hasMath =
+    /\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]/.test(entry.body ?? "");
 const detail = getDetailItem(entry, collection);
 
 const meta: { label: string; value: string; icon: string }[] = [];
@@ -46,6 +51,7 @@ const ogImage = detail.image || SITE.ogImage;
     </div>
 
     <article>
+        {hasMath && <MathStyles />}
         <h1 class="page-title mb-4">{detail.title}</h1>
 
         {meta.length > 0 && (

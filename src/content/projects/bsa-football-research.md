@@ -15,7 +15,7 @@ tags:
 What strategies can defensive play callers use to maximize defensive EPA in clutch time? The
 question is easy to state and hard to model, because a defensive call in the final two minutes
 depends on the situation, on what the offense is about to run, on the fifty-eight minutes that
-came before, and on which quarterback is standing behind center. This project decomposed the
+came before, and on who is playing quarterback. This project decomposed the
 question into those sub-problems and attacked each with a separate model.
 
 Bruin Sports Analytics research project, Fall 2024. Presented at the BSA Showcase in December
@@ -23,7 +23,7 @@ Bruin Sports Analytics research project, Fall 2024. Presented at the BSA Showcas
 
 ## Definitions
 
-**Clutch time** is the two-minute drill — 120 seconds remaining — with a point differential of
+**Clutch time** is the two-minute drill (120 seconds remaining) with a point differential of
 eight or fewer, so a single score still decides the game.
 
 **EPA** is expected points added. Expected points is the average number of points a drive
@@ -69,9 +69,9 @@ Performance against mean and median baselines:
 | RMSE | 1.213 | — | — |
 | R² | 0.207 | 0.0 | −0.012 |
 
-MAE is less than half the baseline, which is the result that matters for play calling — the
-model is meaningfully closer on a typical play. R² of 0.207 is low in absolute terms and honest
-about the ceiling: single-play EPA is dominated by variance no pre-snap feature set can reach.
+MAE is less than half the baseline, which is the result that matters for play calling: the
+model is meaningfully closer on a typical play. R² of 0.207 is low in absolute terms and points
+to a real ceiling: single-play EPA is dominated by variance no pre-snap feature set can reach.
 A Streamlit app wraps the model so a scenario can be entered and scored interactively.
 
 The important caveat is structural: the model evaluates a play in a vacuum. It carries no state
@@ -84,8 +84,8 @@ classifier assigns a route concept to a play *before the snap*, trained on a ran
 2018–2023 plays via Next Gen Stats.
 
 Naive Bayes was chosen over tree-based alternatives. The accuracy gain from the more complex
-models was marginal, and did not justify giving up interpretability — even though the
-independence assumption is clearly violated by these features.
+models was marginal, and did not justify giving up interpretability, even though these features
+plainly violate the independence assumption.
 
 - Accuracy: 0.3817 on held-out data
 - No-information rate: 0.1613
@@ -93,7 +93,7 @@ independence assumption is clearly violated by these features.
 
 Roughly 2.4× the no-information rate across a multiclass problem. Predictors in order of
 importance: team of possession, defensive personnel, defensive coverage, offensive formation,
-offensive personnel — the defense's own alignment is among the strongest signals of what the
+offensive personnel. The defense's own alignment is among the strongest signals of what the
 offense will run against it.
 
 A Bayesian network was also fit as a joint-probability approach: split by scenario, find
@@ -119,7 +119,7 @@ larger than necessary and could be reduced.
 ## Challenges
 
 Play-by-play data lacks sufficient route-concept logging, which caps the classifier regardless
-of model choice. Rarely used routes are hard to predict in crunch time — though their rarity
+of model choice. Rarely used routes are hard to predict in crunch time, though their rarity
 also makes that unpredictability less costly. Handling the time-series structure of within-game
 data was a persistent difficulty.
 

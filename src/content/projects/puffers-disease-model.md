@@ -24,7 +24,7 @@ Group modeling project (LS 30B) with Kay, Sam, and Sophie.
 The model was built by adding to SIR in stages: a new state variable for individuals who are
 infectious but not yet symptomatic, then a vaccine, then parameter values chosen to track real
 disease behavior rather than being picked for convenience. Two of those choices carry the
-epidemiological content — susceptible individuals are more likely to be infected by symptomatic
+epidemiological content: susceptible individuals are more likely to be infected by symptomatic
 than asymptomatic individuals, and every individual passes through the asymptomatic state
 before becoming symptomatic. From there came the flow diagram, the assumptions, and the
 parameters.
@@ -54,7 +54,7 @@ All rates are per day.
 | *t* | 0.006 | Per capita rate of immunity loss (immunity fades over ~6 months) |
 
 Recovery confers immunity, and immunity from vaccination and from exposure decay at the same
-rate — both routes feed the same **M** compartment and leak back to **S**.
+rate: both routes feed the same **M** compartment and leak back to **S**.
 
 ## The system
 
@@ -72,18 +72,18 @@ $$
 Two sweeps were run: varying the initial conditions, and varying the parameter values.
 
 Changing **parameter values** changes the relative proportions of each compartment, but the end
-behavior does not change — every population still approaches a constant. Changing **initial
+behavior does not change: every population still approaches a constant. Changing **initial
 conditions** changes the population levels but leaves the shape of the trajectories otherwise
 intact, and in the long run the immune compartment holds the majority of the population in
 every run.
 
-Notably, no run oscillates. That is the answer to the motivating question: the system's
+No run oscillates. That is the answer to the motivating question: the system's
 negative feedback loop is not steep enough to produce oscillation, so the model settles rather
 than cycling the way real epidemics with sharper feedback do.
 
 ## Stability analysis
 
-The system has two equilibria. Only (0, 0, 0, 0) is biologically viable — the other requires
+The system has two equilibria. Only (0, 0, 0, 0) is biologically viable; the other requires
 negative population values.
 
 Every eigenvalue at (0, 0, 0, 0) has negative real part, so that equilibrium is stable. At the

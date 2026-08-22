@@ -11,16 +11,16 @@ tags:
 ---
 
 [naren-p.com](https://www.naren-p.com/) is an interactive statistics teaching site built with
-Astro, TypeScript, and Rust. The premise is that a static plot of a distribution teaches less
-than one a student can move — so the site turns textbook statistics into manipulable objects,
-and where a snippet is worth running, runs it in the browser instead of printing it.
+Astro, TypeScript, and Rust. A static plot of a distribution teaches less than one a student can
+move, so the site turns textbook statistics into objects a student can manipulate, and where a
+snippet is worth running, runs it in the browser instead of printing it.
 
 ## Distribution explorers
 
 Each explorer is a D3-driven visualization of a distribution with its parameters exposed as
 sliders, so the shape responds as the student changes α, β, or σ. They are registered through a
-metadata registry (`stat-components-registry.ts`) rather than hardcoded, which is what makes
-adding a new one a matter of writing the component and registering it.
+metadata registry (`stat-components-registry.ts`) rather than hardcoded, so adding a new one is
+a matter of writing the component and registering it.
 
 Two shared abstractions carry most of the boilerplate: a slider-delegation layer that attaches
 one listener per explorer rather than one per input, and shared curve-sampling helpers
@@ -31,7 +31,7 @@ explorer by roughly 60%.
 ## Live Python in the browser
 
 `CodeRunner` embeds an editable Python snippet that actually executes, via a Pyodide web
-worker — the interpreter runs off the main thread, so a slow cell does not freeze the page.
+worker: the interpreter runs off the main thread, so a slow cell does not freeze the page.
 It is the default way to add a snippet to a new log or project entry, preferred over a static
 fenced block whenever the code is Python and worth running.
 
@@ -41,7 +41,7 @@ The site asks students to explain results in their own words, which means gradin
 without a server round trip. A Rust crate (`why-eval-prep`) prepares a corpus from canonical
 answers at build time, and the in-browser grader scores a student's explanation against
 on-device WASM embeddings. Nothing leaves the machine and there is no API key to hold. The
-build step is explicit — `pnpm run build:why-eval` regenerates the artifacts after any
+build step is explicit: `pnpm run build:why-eval` regenerates the artifacts after any
 canonical answer changes, and CI runs it as the first step of the pipeline so stale artifacts
 fail the build rather than shipping.
 
@@ -66,7 +66,7 @@ group is picked up with no workflow edit:
 
 Security checks sit deliberately outside that path-filtered pipeline: gitleaks scans the full
 git history on every push to `main`, on every PR, and weekly, because a secret can land in a
-doc as easily as in source. Semgrep runs alongside it but does not gate CI — its version is
+doc as easily as in source. Semgrep runs alongside it but does not gate CI: its version is
 pinned while its rulesets resolve from the registry at scan time, so an upstream rule change
 can turn it red with no commit behind it. Accessibility is enforced rather than assumed:
 axe-core checks every page against WCAG 2 A and AA.

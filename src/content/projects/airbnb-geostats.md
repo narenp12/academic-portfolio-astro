@@ -11,7 +11,7 @@ tags:
   - R
 ---
 
-Predicting Airbnb price is a standard exercise — the data is public, large, and well
+Predicting Airbnb prices is a standard exercise: the data is public, large, and well
 documented, and the usual approach is a regression on listing attributes that treats each
 listing as an independent observation. This project asks whether that assumption is the right
 one. Price varies by neighborhood, and location is a primary determinant of what a host can
@@ -24,8 +24,8 @@ Inside Airbnb release for Austin, Texas.
 
 ## Data preparation
 
-The raw release was reduced to the predictors of interest — longitude, latitude, property type,
-room type, bathrooms, bedrooms, beds, and price — then deduplicated so that no two listings
+The raw release was reduced to the predictors of interest (longitude, latitude, property type,
+room type, bathrooms, bedrooms, beds, and price), then deduplicated so that no two listings
 shared a latitude/longitude pair, since kriging is undefined at coincident locations. Rows with
 missing values were dropped and a random sample of 1,000 listings was drawn with a fixed seed.
 Character columns became factors, and price was stripped of currency formatting and coerced to
@@ -64,15 +64,14 @@ worth carrying into a co-kriging model.
 
 Before fitting anything spatial, the correlation has to be shown to exist. h-scatterplots at
 separation bins from 0 to 180, and a correlogram built from the resulting coefficients, both
-show correlation decaying monotonically with distance — from about 0.82 at h = 10 to about 0.26
-at h = 170. The decay is smooth and steep enough to justify the spatial approach rather than
-merely permit it.
+show correlation decaying monotonically with distance, from about 0.82 at h = 10 to about 0.26
+at h = 170. The decay is smooth and steep enough to justify the spatial approach.
 
 ## Variogram fitting
 
 Price was scaled before variogram estimation to keep the fitting numerically well behaved.
 Exponential and spherical covariance functions were both fit to the sample variogram using
-Cressie's weights — a compromise between ordinary and generalized least squares that accounts
+Cressie's weights, a compromise between ordinary and generalized least squares that accounts
 for covariance structure without the full computational cost.
 
 ```r
@@ -90,7 +89,7 @@ train-test split and ordinary kriging on the held-out set gave:
 
 The spherical model minimizes PRESS and was carried forward. Its residual summary is also the
 better behaved of the two (median −0.126, mean 0.0056), though both distributions have a long
-right tail — maximum residual above 13 on the scaled response — which is the skew in price
+right tail (maximum residual above 13 on the scaled response), which is the skew in price
 resurfacing.
 
 ## Kriging and co-kriging
@@ -98,21 +97,21 @@ resurfacing.
 Ordinary kriging was run over a 0.001-degree prediction grid spanning the listing extent, with
 leave-one-out cross-validation via `krige.cv`. Mean residual: 0.0178.
 
-Co-kriging added bathrooms — the one covariate LASSO retained — through a linear model of
+Co-kriging added bathrooms (the one covariate LASSO retained) through a linear model of
 coregionalization fit with `fit.lmc`, and predictions and variances were mapped over the same
 grid.
 
 The co-kriging surfaces are close to flat. Both the prediction and the variance level plots are
 nearly uniform across Austin, which means the model has stopped distinguishing between
-locations — exactly the variation the analysis set out to capture. Adding the covariate did not
-help here; it smoothed away the signal. **The final model is ordinary kriging with a spherical
+locations, exactly the variation the analysis set out to capture. Adding the covariate did not
+help; it smoothed away the signal. **The final model is ordinary kriging with a spherical
 covariance function.**
 
 ## Limitations
 
 The response is scaled, so predictions must be transformed back to dollars before they mean
 anything. The 1,000-listing subsample was drawn for tractability and the fit will move with the
-seed. Price skew is untreated — a log transform would likely improve the variogram fit and pull
+seed. Price skew is untreated: a log transform would likely improve the variogram fit and pull
 in the residual tail. And ordinary kriging with a constant mean assumes stationarity across the
 whole city, which is a strong assumption for a market with distinct neighborhoods.
 

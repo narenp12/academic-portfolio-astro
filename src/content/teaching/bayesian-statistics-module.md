@@ -15,7 +15,7 @@ Statistics Curriculum Consultant, UCLA, June 2026 – present.
 
 I am designing a Bayesian statistics module for an upper-division UCLA course: lecture material,
 worked estimation examples, and graded assignments, written so another instructor can teach them
-without me. The module is in progress — one assignment is deployed, the rest is being written.
+without me. The module is in progress: one assignment is deployed, the rest is being written.
 
 ## What the material contains
 

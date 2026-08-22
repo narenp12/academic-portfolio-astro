@@ -14,8 +14,8 @@ Beta-endorphins are chemicals produced by the nervous system to manage pain or s
 literature establishes that most forms of exercise raise blood beta-endorphin levels after
 thirty minutes. Two things it does not settle: which exercise raises them most, and whether the
 effect is consistent across age groups. Since endorphins aid pain management, both questions
-have a practical edge — if not all exercise is equally effective, that changes what you would
-recommend to someone exercising for pain relief.
+have a practical edge: if not all exercise raises them equally, that changes what to recommend
+to someone exercising for pain relief.
 
 Design of experiments project (STATS 101B, UCLA) with Nathan and Tinn, Group T.
 
@@ -23,8 +23,8 @@ Design of experiments project (STATS 101B, UCLA) with Nathan and Tinn, Group T.
 
 Schwarz and Kindermann document that endorphin response rises with exercise and that when
 intensity reaches the anaerobic threshold, serum lactate elevates alongside it. Age is a
-separate documented moderator of endorphin levels during exercise — which is what makes it
-worth entering as a second factor rather than controlling away.
+separate documented moderator of endorphin levels during exercise, which makes it worth
+entering as a second factor rather than controlling away.
 
 ## Design
 
@@ -38,7 +38,7 @@ Randomized basic factorial design with two factors and their interaction:
 Degrees of freedom: benchmark 1, exercise 2, age 2, interaction 4, error 189.
 
 Holding sex, city, and duration constant buys internal validity at the cost of external
-validity, and that trade is deliberate — the design is powered to detect an exercise effect
+validity, and that trade is deliberate: the design is powered to detect an exercise effect
 cleanly, not to generalize across populations.
 
 ## Sampling and power
@@ -69,8 +69,8 @@ interchangeable for pain management.
 
 ## Limitations and future work
 
-Everything held constant is a question left unasked. The obvious extensions are the factors
-this design fixed — whether sex is a significant variable for endorphin change, whether
+Each held-constant variable leaves a question unasked. The obvious extensions are the factors
+this design fixed: whether sex is a significant variable for endorphin change, whether
 location matters, and whether a participant's baseline level of physical activity moderates the
 response.
 

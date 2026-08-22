@@ -18,6 +18,6 @@ I directed those sessions and co-designed the instructional modules taught in th
 Running a wet lab for a class that has never been in one is a teaching problem before it is a
 science problem: the module has to survive a room of students touching equipment for the first
 time, on a fixed clock, with a result at the end that is worth the trip. That constraint drove
-most of the design decisions — what to pre-stage, where a step could fail without ending the
-session, and which part of the protocol was worth the students' own hands rather than a
+most of the design decisions, from what to pre-stage and where a step could fail without ending
+the session, to which part of the protocol was worth the students' own hands rather than a
 demonstration.

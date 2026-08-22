@@ -19,9 +19,9 @@ tags:
 ---
 
 `figure-gate` reads a **built** matplotlib figure and reports which gates it fails. It does not
-style figures and does not draw them — prescriptive style sheets already do that well, and do it
-before the figure exists. This checks the result, which is the only place some defects are
-visible at all: a style sheet cannot know that your 6-point tick labels will be printed at 40%
+style figures and does not draw them; prescriptive style sheets already do that well, before the
+figure exists. This checks the result, the only place some defects are visible at all: a style
+sheet cannot know that your 6-point tick labels will be printed at 40%
 scale in a two-column layout.
 
 Written as the authoring toolchain for a graduate-level UCLA Bayesian statistics module, then
@@ -31,7 +31,7 @@ packaged and licensed for reuse outside it.
 
 Three functions, one shape.
 
-`audit(fig)` returns `(ok, rows)` — 21 rows, one per gate, each a `(label, status, detail)`
+`audit(fig)` returns `(ok, rows)`: 21 rows, one per gate, each a `(label, status, detail)`
 triple where `status` is `True`, `False`, or `"warn"`. `check(colors)` gates a palette on its
 own in 5 rows and returns the same shape. `suggest(rows)` turns the rows that did not pass into
 remedies, in the order the gates reported them.
@@ -50,7 +50,7 @@ from figure_gate import check_figure as cf
 That import line is 0.7.0 and later. Before it, the wheel put the modules at the top level of
 site-packages and `import check_figure` was the line on both routes; 0.7.0 moved them into the
 package, which is a break for anyone who installed rather than vendored. The PyPI and
-conda-forge versions do not have to agree — conda-forge follows PyPI through the feedstock's
+conda-forge versions do not have to agree: conda-forge follows PyPI through the feedstock's
 autotick bot, so for a while after a release the conda package is the release before it. Read
 the badge before writing the import line.
 
@@ -73,7 +73,7 @@ python skill/scripts/check_figure.py     # self-test on a broken figure
 - **Composition** — the layout defects that survive a good style sheet
 
 `examples/gallery.py` covers the harder forms. Writing those eleven examples found seven
-defects in the checks themselves, which is the argument for keeping a gallery at all.
+defects in the checks themselves.
 
 ## Where it sits
 
@@ -82,13 +82,13 @@ sizing. On the accessibility side, matplotalt generates alt text, Chart4Blind co
 image into an accessible one, and contrast reporters check colors in isolation.
 
 Each of those acts before or beside the figure. None reads the built result and reports what it
-fails, which is the only thing this does — so a style sheet and this are complementary: set
+fails, which is the only thing this does. A style sheet and figure-gate are complementary: set
 defaults with one, verify them with the other.
 
 ## API stability
 
 The public API is every name without a leading underscore in `check_figure.py`,
-`check_palette.py`, and `suggest_fixes.py`. Below 1.0, a minor bump may break it — 0.7.0 broke
+`check_palette.py`, and `suggest_fixes.py`. Below 1.0, a minor bump may break it: 0.7.0 broke
 the install path's import line. Every break is named in the changelog under its release
 heading, and CI fails a pull request whose `## Unreleased` section does not name a symbol that
 moved.

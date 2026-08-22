@@ -33,8 +33,8 @@ running, runs it in the browser rather than printing it.
 ## Accessibility is enforced, not assumed
 
 axe-core checks every page against WCAG 2 A and AA in CI, alongside Playwright mobile and tablet
-suites. A page that regresses on accessibility fails the build the same way a type error does —
+suites. A page that regresses on accessibility fails the build the same way a type error does,
 which is the only version of this that survives contact with a deadline.
 
-Engineering detail — the CI stages, the content tooling, the supply-chain gates — is written up
-at [Interactive statistics teaching site](/projects/interactive-teaching-site/).
+Engineering detail, from the CI stages and content tooling to the supply-chain gates, is written
+up at [Interactive statistics teaching site](/projects/interactive-teaching-site/).

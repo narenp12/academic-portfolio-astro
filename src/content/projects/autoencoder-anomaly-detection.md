@@ -10,11 +10,10 @@ tags:
   - Deep learning
 ---
 
-How do we identify potentially dangerous situations and act quickly, in real time? Equipment
-maintenance saves money and reduces waste, but the case that matters most is preventing
-accidents caused by equipment malfunction. Company trucks carry sensors; the question is how to
-build an alert system that fires when a sensor reading is abnormal, early enough that someone
-can inspect the equipment before something goes wrong.
+Equipment maintenance saves money and reduces waste, but the case that matters most is
+preventing accidents caused by equipment malfunction. Company trucks carry sensors; the alert
+system needs to fire when a sensor reading is abnormal, early enough that someone can inspect
+the equipment before something goes wrong.
 
 Machine learning / data science internship, Halliburton, 2024. Presented internally as
 "Autoencoders for Predictive Maintenance" at a Halliburton technical seminar in Houston,
@@ -38,11 +37,11 @@ smaller representation, and then expands it back to the original size.
 - **Decoder** — reconstructs the original from that representation, going from 300 dimensions
   back to 500,000.
 
-The obvious objection is that this looks pointless. Compression loses information, so the
-output is a degraded copy of the input — why bother?
+The obvious objection is that this looks pointless: compression loses information, so the
+output is a degraded copy of the input.
 
-Because the output is not the point. The compressed representation — the bottleneck — is. The
-compression forces the network to preserve whatever information is most important, and the
+But reconstruction accuracy is not the goal; the compressed representation, the bottleneck, is.
+The compression forces the network to preserve whatever information is most important, and the
 expansion exists so that the reconstruction can be compared against the original on the same
 scale.
 
@@ -59,7 +58,7 @@ browser.
 
 ## Choosing the architecture
 
-Autoencoders are architecture-agnostic — the encoder and decoder can be any network — so the
+Autoencoders put no constraint on architecture: the encoder and decoder can be any network. The
 real decision was which network to use for what is fundamentally a time-series problem.
 
 **LSTMs** are the conventional answer. As a form of RNN they mitigate the vanishing-gradient
@@ -76,11 +75,11 @@ from Harvard NLP is the readable version of that paper.
 
 ## Result
 
-The transformer-based autoencoder, trained on a large volume of sensor readings, produced a
-model that identifies outliers computationally efficiently enough to run against a live stream.
+The transformer-based autoencoder, trained on a large volume of sensor readings, ran fast
+enough to score a live stream.
 
-One problem remained. Confidence that a flagged reading is genuinely anomalous — rather than a
-false positive — scales with how much normal behavior the model has seen, so training should
+One problem remained. Confidence that a flagged reading is genuinely anomalous rather than a
+false positive scales with how much normal behavior the model has seen, so training should
 use as much data as possible. But the available training data does not fit in memory. That is
 the problem the [data generator](/projects/data-generator/) was built to solve.
 

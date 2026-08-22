@@ -12,7 +12,7 @@ tags:
 ---
 
 A pre-rendered SvelteKit 5 site for exploring the 2.99M-paper `open-index/open-arxiv` dataset.
-Everything the frontend reads is built ahead of time — there is no server, and the only runtime
+Everything the frontend reads is built ahead of time: there is no server, and the only runtime
 network calls are Cloudflare Pages Functions proxying arXiv, Semantic Scholar, and OpenAlex to
 get around CORS.
 
@@ -49,7 +49,7 @@ GPU_HOST=my-gpu ./scripts/sync_data.sh full   # push, run remotely, pull
 ```
 
 The constraint that shapes this is disk, not time: embeddings run 4–6 GB and `search.db` about
-3 GB at full scale, and Cloudflare Pages' free plan caps assets at 500 MB — so `search.db`
+3 GB at full scale, and Cloudflare Pages' free plan caps assets at 500 MB, so `search.db`
 stays local and is never served.
 
 ## Stack

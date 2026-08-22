@@ -16,8 +16,8 @@ tags:
 How do UCLA graduates compare to peers from other institutions, across degree types, fields of
 study, and institutional characteristics? The client wanted two things answered: how UCLA's
 program sizes compare to peer institutions, and whether program scale affects post-graduation
-earnings. Answering either honestly turned out to require first solving a prior problem — what
-counts as a peer institution — and then deciding what "earnings" should even mean once cost of
+earnings. Answering either honestly turned out to require first solving a prior problem (what
+counts as a peer institution) and then deciding what "earnings" should even mean once cost of
 living is taken into account.
 
 Consulting project for UCLA Academic Planning and Budget, carried out through the UCLA
@@ -35,7 +35,7 @@ them separate.
 
 Gathering it was harder than the tidy description suggests. Several variables had no
 downloadable CSV and had to be pulled through APIs and assembled from multiple web sources, and
-some variables were derived rather than observed — expected graduates in a field, for instance,
+some variables were derived rather than observed: expected graduates in a field, for instance,
 was estimated from total enrollment and graduation rate.
 
 ## Handling missingness
@@ -45,7 +45,7 @@ program-level earnings for privacy when cohorts are small, which means the gaps 
 exactly the small institutions and niche programs that a fair comparison needs. Two approaches
 were used at different stages: linear regression for small numeric gaps and K-nearest neighbors
 for categorical variables in the program-level work, and non-parametric imputation with MICE
-and random forests for the institution-level work — non-parametric because many of the selected
+and random forests for the institution-level work, non-parametric because many of the selected
 variables are far from normally distributed.
 
 ## Defining peer institutions
@@ -72,7 +72,7 @@ Raw median earnings are not comparable across the country, so the metric adjusts
 career is defined as one to five years post-graduation, using median earnings at one, four, and
 five years for every university in the US News rankings data. Those figures are then set
 against MIT Living Wage Calculator data for livable wages and annual pretax income, and
-expressed as a ratio of pretax income to livable wage — how much better than locally adequate a
+expressed as a ratio of pretax income to livable wage: how much better than locally adequate a
 graduate's salary is. The location adjustment uses the university's location, which rests on an
 assumption worth naming: reports from individual colleges suggest a strong tendency for
 graduates to remain within roughly 200 miles of where they studied.
@@ -81,18 +81,18 @@ graduates to remain within roughly 200 miles of where they studied.
 
 **Program scale and earnings.** Scale is positively but weakly associated with earnings in
 Business and Computer Science (p < 0.05), and not in Engineering or Social Sciences
-(p > 0.1) — statistically significant only in some contexts, and not a general law.
+(p > 0.1). The association holds in some fields and not others.
 
 **UCLA's position.** Against 671 California institutions, UCLA sits at the 93rd percentile for
-median income after graduation, with roughly 45 schools placing above it — Harvey Mudd,
-Stanford, Caltech, USC, and UC Berkeley among them. Nationally, UCLA is consistently above the
+median income after graduation, with roughly 45 schools placing above it, including Harvey Mudd,
+Stanford, Caltech, USC, and UC Berkeley. Nationally, UCLA is consistently above the
 85th percentile and reaches the 95th–99th in competitive fields, contending with top private
 institutions while serving more students at substantially lower cost.
 
 **Cohort trends.** Normalizing to "for every 100 undergraduates, how many graduate in a given
 field," the gap between UCLA and its clustered peers has widened over the last twenty years in
 the major STEM fields. Candidate explanations: selectivity (roughly 5% for Samueli), direct
-admission, student demographics, and physical capacity — UCLA has added less STEM space than
+admission, student demographics, and physical capacity: UCLA has added less STEM space than
 comparable schools.
 
 ## Deliverables
@@ -114,8 +114,8 @@ missing data is the binding constraint, and it is worst for master's and doctora
 Program coverage is uneven across schools in a way that biases the comparison against UCLA:
 the Ivies simply do not offer as many low-earning majors, so an unweighted institutional
 average flatters them. Matching "similar programs" is ambiguous because CIP prefixes are very
-broad. And the UC system's own distinctiveness — its demographics, selection criteria, and
-subject mix — pushes its financial metric misleadingly low.
+broad. And the UC system's own distinctiveness (demographics, selection criteria, and subject
+mix) pushes its financial metric misleadingly low.
 
 Proposed next steps: source data beyond Scorecard and IPEDS, especially for graduate programs;
 analyze at the four-digit CIP level rather than broad prefixes; explore non-monetary alumni

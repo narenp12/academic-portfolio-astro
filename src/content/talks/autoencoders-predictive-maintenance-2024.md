@@ -26,6 +26,6 @@ Recall and the anomaly base rate are internal, so the precision figure should be
 partial: on rare-event data it does not by itself establish how many failures the model
 would have caught.
 
-No public materials — the work and the data are internal. The method and its results are
+No public materials: the work and the data are internal. The method and its results are
 written up at
 [Transformer autoencoder for predictive maintenance](/projects/autoencoder-anomaly-detection/).

@@ -10,8 +10,8 @@ tags:
   - R
 ---
 
-Bookmakers price uncertainty. If a team's matches are consistently hard to call — week after
-week, across a season — that regularity might carry information about the team beyond its
+Bookmakers price uncertainty. If a team's matches are consistently hard to call, week after
+week across a season, that regularity might carry information about the team beyond its
 results. This tests that on 22 seasons of Premier League Bet365 odds.
 
 Produced for the Connecticut Sports Analytics Symposium (CSAS) 2026.
@@ -20,8 +20,8 @@ Produced for the Connecticut Sports Analytics Symposium (CSAS) 2026.
 
 Raw odds are not probabilities; they carry the bookmaker's margin. Each match's prices are
 calibrated with the power method (Buchdahl 2019) via the `implied` package, then reduced to a
-single Shannon entropy value per match. Those are aggregated to team-season features — mean
-entropy and its variance — and fed into a hierarchical logistic regression with a random
+single Shannon entropy value per match. Those are aggregated to team-season features (mean
+entropy and its variance) and fed into a hierarchical logistic regression with a random
 intercept per season:
 
 ```

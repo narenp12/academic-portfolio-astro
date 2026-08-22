@@ -15,9 +15,10 @@ interface Props {
     externalUrl?: string;
     draft?: boolean;
     links?: DisplayLink[];
+    readingTime?: number;
 }
 
-const { title, href, description, date, authors, extraInput, tags, externalUrl, draft, links = [] } = Astro.props;
+const { title, href, description, date, authors, extraInput, tags, externalUrl, draft, links = [], readingTime } = Astro.props;
 
 // The external link sits next to specifically labelled links (Paper, Docs, Slides), so it names
 // its own destination rather than saying "View" and leaving the host to be guessed.
@@ -63,6 +64,12 @@ function externalLabel(url: string): string {
                 <span class="flex items-center gap-2">
                     <Icon name="Institution" size={24} />
                     <span>{extraInput}</span>
+                </span>
+            )}
+            {readingTime !== undefined && (
+                <span class="flex items-center gap-2">
+                    <Icon name="Clock" size={24} />
+                    <span>{readingTime} min read</span>
                 </span>
             )}
         </div>

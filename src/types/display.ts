@@ -22,6 +22,7 @@ export interface ListingItem {
     draft?: boolean;
     links: DisplayLink[];
     image?: string;
+    readingTime?: number;
 }
 
 export interface DetailItem extends ListingItem {

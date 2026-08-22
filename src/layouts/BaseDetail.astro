@@ -7,6 +7,7 @@ import Icon from "../components/ui/Icon.astro";
 import ContentLinks from "../components/content/ContentLinks.astro";
 import katexCssUrl from "katex/dist/katex.min.css?url";
 import { getDetailItem } from "../utils/adapters";
+import { getReadingTime } from "../utils/readingTime";
 import { withBase } from "../utils/base";
 import { SITE } from "../config";
 
@@ -34,6 +35,9 @@ if (detail.extraInput) {
     const icon = "Institution";
     const label = collection === "publications" ? "Journal" : collection === "talks" ? "Event" : collection === "teaching" ? "Institution" : "Info";
     meta.push({ label, value: detail.extraInput, icon });
+}
+if (collection === "posts") {
+    meta.push({ label: "Read time", value: `${getReadingTime(entry.body ?? "")} min read`, icon: "Clock" });
 }
 
 const description = entry.data.description || detail.description || SITE.desc;

@@ -23,6 +23,7 @@ interface ListingData {
 export type ListingEntry = {
     id: string;
     data: ListingData;
+    body?: string;
 };
 
 function formatDate(dateValue: string | Date | undefined): string | undefined {

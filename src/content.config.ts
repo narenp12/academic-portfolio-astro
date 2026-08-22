@@ -67,7 +67,7 @@ const teaching = defineCollection({
         description: z.string().optional(),
         tags: z.array(z.string()).optional(),
         draft: z.boolean().optional(),
-        external_url: z.string().url().optional(),
+        external_url: z.url().optional(),
         // Teaching entries are roles held over a span, not artifacts published on a day.
         // `period` is what the card shows; `date` is the role's start, used only to sort.
         period: z.string().optional(),

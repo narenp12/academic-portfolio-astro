@@ -1,4 +1,5 @@
 import type { ListingItem, DetailItem, DisplayLink } from "../types";
+import { collectionPath } from "./base";
 
 /** Union of fields the adapters read from a collection entry's `data`.
  *  Kept structural so any content schema (posts, projects, publications,
@@ -59,6 +60,6 @@ export function getDetailItem(entry: ListingEntry, collection: string): DetailIt
     
     return {
         ...listing,
-        backHref: collection === 'posts' ? '/posts' : `/${collection}`,
+        backHref: collection === 'posts' ? '/posts' : collectionPath(collection),
     };
 }

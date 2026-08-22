@@ -28,4 +28,4 @@ $$
 \hat{\beta} = (X^T X)^{-1} X^T y
 $$
 
-Lists, links, and everything else standard Markdown supports. The rest of the site — [papers](/publications), [projects](/projects), [talks](/talks) — has the formal stuff.
+Lists, links, and everything else standard Markdown supports. The rest of the site ([papers](/papers), [projects](/projects), [talks](/talks)) has the formal stuff.

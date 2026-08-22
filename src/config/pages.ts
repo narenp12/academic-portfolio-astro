@@ -12,8 +12,9 @@ export const PAGES: PagesConfig = {
         isActive: true,
     },
     // Deliberately not "Publications" — nothing here is peer reviewed, and a reader who clicks
-    // that heading and finds coursework discounts everything else on the site.
-    publications: {
+    // that heading and finds coursework discounts everything else on the site. Key must match
+    // the URL segment (/papers), which Navbar.astro derives from NAV_LINKS hrefs.
+    papers: {
         title: "Papers & Preprints",
         subtitle: "Undergraduate research and course papers, with code and data for each. None peer reviewed.",
         isActive: true,

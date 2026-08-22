@@ -6,7 +6,7 @@ import type { APIContext } from "astro";
 
 export async function GET(context: APIContext) {
     const posts = PAGES.blog.isActive !== false ? await getPublishedCollection("posts") : [];
-    const publications = PAGES.publications.isActive !== false ? await getPublishedCollection("publications") : [];
+    const papers = PAGES.papers.isActive !== false ? await getPublishedCollection("publications") : [];
 
     const items = [
         ...posts.map((post: typeof posts[number]) => ({
@@ -15,11 +15,11 @@ export async function GET(context: APIContext) {
             description: post.data.description,
             link: withBase(`/posts/${post.id}/`),
         })),
-        ...publications.map((pub: typeof publications[number]) => ({
+        ...papers.map((pub: typeof papers[number]) => ({
             title: `[Publication] ${pub.data.title}`,
             pubDate: new Date(pub.data.date || 0),
             description: pub.data.description || `Published in ${pub.data.journal || 'Journal'}`,
-            link: withBase(`/publications/${pub.id}/`),
+            link: withBase(`/papers/${pub.id}/`),
         })),
     ].sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());
 

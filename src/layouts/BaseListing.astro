@@ -4,7 +4,7 @@ import BaseItemCard from "../components/ui/BaseItemCard.astro";
 import { getListingItem, type ListingEntry } from "../utils/adapters";
 import { getReadingTime } from "../utils/readingTime";
 import { getPublishedCollection, isPublished } from "../utils/content";
-import { withBase } from "../utils/base";
+import { withBase, collectionPath } from "../utils/base";
 import type { Page } from "astro";
 
 interface Props {
@@ -57,7 +57,7 @@ const groups: { label?: string; items: ListingEntry[] }[] = featured.length
                         collection === "posts" && typeof entry.body === "string"
                             ? getReadingTime(entry.body)
                             : undefined;
-                    return <BaseItemCard {...item} readingTime={readingTime} href={withBase(`/${collection}/${entry.id}`)} />;
+                    return <BaseItemCard {...item} readingTime={readingTime} href={withBase(`${collectionPath(collection)}/${entry.id}`)} />;
                 })}
             </div>
         </section>

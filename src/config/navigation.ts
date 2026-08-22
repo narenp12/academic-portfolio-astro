@@ -2,7 +2,7 @@ import type { NavLink } from "../types";
 
 export const NAV_LINKS: NavLink[] = [
     { href: "/", label: "About", isActive: true },
-    { href: "/publications", label: "Papers", isActive: true },
+    { href: "/papers", label: "Papers", isActive: true },
     { href: "/projects", label: "Projects", isActive: true },
     { href: "/talks", label: "Talks", isActive: true },
     { href: "/teaching", label: "Teaching", isActive: true },

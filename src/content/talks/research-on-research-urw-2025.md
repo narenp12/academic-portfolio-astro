@@ -10,7 +10,7 @@ links:
   - label: Paper
     href: "https://doi.org/10.5281/zenodo.21844279"
   - label: Write-up
-    href: "/publications/research-on-research/"
+    href: "/papers/research-on-research/"
     external: false
 tags:
   - arXiv
@@ -28,4 +28,4 @@ recently emerging fields the LightGBM forecasts project to grow in the near term
 
 Slides and paper are archived on Zenodo under CC BY 4.0. The full write-up, with the caveats
 that do not fit in a talk, is at
-[Research on Research on Research](/publications/research-on-research/).
+[Research on Research on Research](/papers/research-on-research/).

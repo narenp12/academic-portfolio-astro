@@ -7,3 +7,13 @@ export function withBase(path: string): string {
   const clean = path.startsWith("/") ? path.slice(1) : path;
   return `${base}/${clean}`;
 }
+
+/** Public URL segment for a content collection. The publications collection
+ *  lives at /papers (the content folder and collection name stay "publications"). */
+const COLLECTION_PATHS: Record<string, string> = {
+  publications: "papers",
+};
+
+export function collectionPath(collection: string): string {
+  return `/${COLLECTION_PATHS[collection] ?? collection}`;
+}

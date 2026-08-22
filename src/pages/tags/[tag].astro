@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import BaseItemCard from "../../components/ui/BaseItemCard.astro";
 import { getAllTags, getContentByTag } from "../../utils/tags";
 import { getListingItem } from "../../utils/adapters";
-import { withBase } from "../../utils/base";
+import { withBase, collectionPath } from "../../utils/base";
 
 export async function getStaticPaths() {
     const tags = await getAllTags();
@@ -27,7 +27,7 @@ const content = await getContentByTag(tagName);
     <section class="item-list">
         {content.map((item) => {
             const listingItem = getListingItem(item);
-            const href = withBase(`/${item.collection}/${item.id}`);
+            const href = withBase(`${collectionPath(item.collection)}/${item.id}`);
             return <BaseItemCard {...listingItem} href={href} />;
         })}
     </section>

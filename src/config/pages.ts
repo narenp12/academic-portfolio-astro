@@ -6,10 +6,11 @@ export const PAGES: PagesConfig = {
         subtitle: "",
         isActive: true,
     },
+    // Gated off while there are no posts; blogging happens on naren-p.com.
     blog: {
         title: "Blog",
         subtitle: "",
-        isActive: true,
+        isActive: false,
     },
     // Deliberately not "Publications" — nothing here is peer reviewed, and a reader who clicks
     // that heading and finds coursework discounts everything else on the site. Key must match

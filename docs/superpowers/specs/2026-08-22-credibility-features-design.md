@@ -1,8 +1,15 @@
-# Design: Credibility Features (News Feed, Now Page, Featured Work, Print CV)
+# Design: Credibility Features (News Feed, Now Page, Featured Work, CV PDF Link)
 
 **Date:** 2026-08-22
-**Status:** Approved design, pending implementation plan
+**Status:** Approved (v1.1), pending implementation plan
 **Audience:** PhD admissions readers and academic visitors
+
+## Change log
+
+| Version | Date | Change |
+|---------|------|--------|
+| 1.0 | 2026-08-22 | Initial approved design |
+| 1.1 | 2026-08-22 | Section 4 rewritten: print stylesheet replaced by CV PDF link — author already maintains a CV in an external template |
 
 ## Context
 
@@ -59,18 +66,39 @@ the canonical "what am I doing now" signal.
   - Cards use existing radius/shadow/hover tokens unchanged (shape consistency lock).
   - If zero items flagged featured, the section does not render (no empty state needed).
 
-## 4. Print-friendly CV
+## 4. CV PDF link
 
-**Purpose:** committees print or save-to-PDF CVs; current CV is screen-only.
+**Purpose:** committees want a downloadable, printable CV. The author already maintains a polished
+CV in an external template; a browser-print version would duplicate it and drift. Single source of
+truth: the existing PDF.
 
-- `@media print` block in `src/styles/global.css`:
-  - Hide: left sidebar, navbar, footer, share buttons, analytics scripts, back-links, print button.
-  - Force black-on-white text, white background, remove shadows/translucency.
-  - Expand off-site links to print their URL after the anchor text.
-  - Reasonable page margins (~0.75in), avoid mid-element page breaks where practical.
-- CV page gets one "Print / Save PDF" button using existing button tokens, wired to
-  `window.print()`. Button hidden from print output.
-- No server-side PDF generation. Browser print-to-PDF is the deliverable.
+- Place the existing CV PDF at `public/cv.pdf` (gitignored? no — committed with the repo).
+- Add one "Download CV" link using existing button/link tokens in two places:
+  - Header of the CV page (`src/pages/cv/index.astro`)
+  - Left sidebar profile area, if a natural slot exists; otherwise CV page only.
+- Link opens the PDF (same tab is fine for PDFs; `target="_blank"` acceptable).
+- No print stylesheet, no `window.print()`, no server-side generation.
+
+## Alternatives considered
+
+| Feature | Alternative rejected | Why |
+|---------|---------------------|-----|
+| CV access | Browser `@media print` stylesheet + print-to-PDF | Duplicates the author's existing externally-templated CV; two sources of truth that drift |
+| News feed | Dedicated `/news` archive page now | YAGNI at <15 entries; homepage list sufficient, add archive later |
+| Featured work | New config file listing featured slugs | Frontmatter flag keeps curation next to content, consistent with markdown-driven architecture |
+| Now page | Homepage "Now" blurb instead of page | Homepage already gains two sections (Selected Work, News); a third crowds it and buries bio |
+
+Career-stage cuts (documented so future work doesn't re-litigate): BibTeX export, preprints
+section, Google Scholar link, site search — none justified pre-first-publication.
+
+## Risks & mitigations
+
+| Risk | Impact | Likelihood | Mitigation |
+|------|--------|------------|------------|
+| Nav overflows single line at 1024px after adding "Now" link | Medium | Medium | Verify at 1024px during implementation; condense labels or drop a secondary link if needed |
+| "Last updated" on Now page goes stale | Medium | High | It is hand-maintained by design — visible staleness is an accepted trust signal per research; no automation |
+| PDF in repo grows stale vs external template | Medium | Medium | Single replacement step documented; re-export on each template edit |
+| Merging 4 collections for Selected Work breaks if one collection empty | Low | Low | Filter empties before merge in query code |
 
 ## Error handling / edge cases
 
